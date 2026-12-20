@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="86" viewBox="0 0 900 86" role="img" aria-label="Connect with Santriman Studios">
+  <title>Connect with Santriman Studios</title>
+  <defs>
+    <clipPath id="card-clip-h-connect-light">
+      <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,44C892,60.2 872.2,80 856,80L44,80C27.8,80 8,60.2 8,44L8,42C8,25.8 27.8,6 44,6Z"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+  .display { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .title { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; }
+  .sans-b { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.04em; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+  }
+  @keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(6px) rotate(-1deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes growX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes growY {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes cellPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; transform: translateX(-120%); }
+    100% { background-position: 100% 50%; transform: translateX(220%); }
+  }
+  @keyframes rollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--end, 0px)); }
+  }
+
+  .anim-rise { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-fade { animation: fadeIn 0.7s ease-out both; }
+  .anim-float { animation: floatSlow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-float-alt { animation: floatAlt 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-spin { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-grow-x { animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
+  .anim-grow-y { animation: growY 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-cell { animation: cellPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-pulse { animation: pulseDot 2.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shimmer { animation: shimmer 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,44C892,60.2 872.2,80 856,80L44,80C27.8,80 8,60.2 8,44L8,42C8,25.8 27.8,6 44,6Z" fill="#F2F6F8" stroke="#D8E3E9" stroke-width="1.2"/>
+  <g clip-path="url(#card-clip-h-connect-light)">
+    
+    <g transform="translate(8, 6)">
+      
+        <text x="28" y="32" font-size="10.5" fill="#2563EB" class="mono">CHANNELS &amp; COLLABORATION</text>
+        <text x="28" y="58" font-size="22" fill="#0A0F14" class="display">Connect with Santriman Studios</text>
+      
+    </g>
+  </g>
+</svg>

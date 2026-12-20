@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="178" viewBox="0 0 900 178" role="img" aria-label="Languages — Top: JavaScript">
+  <title>Languages — Top: JavaScript</title>
+  <defs>
+    <clipPath id="card-clip-languages">
+      <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,136C892,152.2 872.2,172 856,172L44,172C27.8,172 8,152.2 8,136L8,42C8,25.8 27.8,6 44,6Z"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+  .display { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .title { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; }
+  .sans-b { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.04em; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+  }
+  @keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(6px) rotate(-1deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes growX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes growY {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes cellPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; transform: translateX(-120%); }
+    100% { background-position: 100% 50%; transform: translateX(220%); }
+  }
+  @keyframes rollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--end, 0px)); }
+  }
+
+  .anim-rise { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-fade { animation: fadeIn 0.7s ease-out both; }
+  .anim-float { animation: floatSlow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-float-alt { animation: floatAlt 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-spin { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-grow-x { animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
+  .anim-grow-y { animation: growY 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-cell { animation: cellPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-pulse { animation: pulseDot 2.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shimmer { animation: shimmer 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,136C892,152.2 872.2,172 856,172L44,172C27.8,172 8,152.2 8,136L8,42C8,25.8 27.8,6 44,6Z" fill="#101821" stroke="#1F2E3E" stroke-width="1.2"/>
+  <g clip-path="url(#card-clip-languages)">
+    
+    <circle cx="80" cy="196" r="140" fill="#18E2D0" fill-opacity="0.08"/>
+    <circle cx="804" cy="-20" r="140" fill="#2563EB" fill-opacity="0.1"/>
+  
+    <g transform="translate(8, 6)">
+      
+    <text x="32" y="38" font-size="11" fill="#9DB2C0" class="mono">LANGUAGE DISTRIBUTION · OWN PUBLIC REPOS</text>
+    <text x="852" y="38" text-anchor="end" font-size="11.5" fill="#18E2D0" class="mono">TOP: JAVASCRIPT</text>
+
+    <!-- Track & Animated Segments -->
+    <path d="M38,74L846,74C848.7,74 852,77.3 852,80L852,90C852,92.7 848.7,96 846,96L38,96C35.3,96 32,92.7 32,90L32,80C32,77.3 35.3,74 38,74Z" fill="#FFFFFF" fill-opacity="0.08"/>
+    <path d="M38,74L512,74C514.7,74 518,77.3 518,80L518,90C518,92.7 514.7,96 512,96L38,96C35.3,96 32,92.7 32,90L32,80C32,77.3 35.3,74 38,74Z" fill="#F7DF1E" class="anim-grow-x" style="animation-delay:0.00s"/><path d="M527,74L699,74C701.7,74 705,77.3 705,80L705,90C705,92.7 701.7,96 699,96L527,96C524.3,96 521,92.7 521,90L521,80C521,77.3 524.3,74 527,74Z" fill="#3178C6" class="anim-grow-x" style="animation-delay:0.08s"/><path d="M714,74L784,74C786.7,74 790,77.3 790,80L790,90C790,92.7 786.7,96 784,96L714,96C711.3,96 708,92.7 708,90L708,80C708,77.3 711.3,74 714,74Z" fill="#38BDF8" class="anim-grow-x" style="animation-delay:0.16s"/><path d="M799,74L836,74C838.7,74 842,77.3 842,80L842,90C842,92.7 838.7,96 836,96L799,96C796.3,96 793,92.7 793,90L793,80C793,77.3 796.3,74 799,74Z" fill="#F97316" class="anim-grow-x" style="animation-delay:0.24s"/><path d="M847,74L847,74C847.9,74 849,75.1 849,76L849,94C849,94.9 847.9,96 847,96L847,96C846.1,96 845,94.9 845,94L845,76C845,75.1 846.1,74 847,74Z" fill="#6EF2A5" class="anim-grow-x" style="animation-delay:0.32s"/><path d="M853,74L853,74C853.9,74 855,75.1 855,76L855,94C855,94.9 853.9,96 853,96L853,96C852.1,96 851,94.9 851,94L851,76C851,75.1 852.1,74 853,74Z" fill="#A78BFA" class="anim-grow-x" style="animation-delay:0.40s"/>
+
+    
+      <g class="anim-rise" style="animation-delay:0.18s">
+        <circle cx="38" cy="118" r="5" fill="#F7DF1E"/>
+        <text x="50" y="122" font-size="13.5" fill="#F4F8FA" class="sans-b">JavaScript</text>
+        <text x="281.3333333333333" y="122" text-anchor="end" font-size="12.5" fill="#9DB2C0" class="mono">59.6%</text>
+      </g>
+    
+      <g class="anim-rise" style="animation-delay:0.23s">
+        <circle cx="311.3333333333333" cy="118" r="5" fill="#3178C6"/>
+        <text x="323.3333333333333" y="122" font-size="13.5" fill="#F4F8FA" class="sans-b">TypeScript</text>
+        <text x="554.6666666666666" y="122" text-anchor="end" font-size="12.5" fill="#9DB2C0" class="mono">22.7%</text>
+      </g>
+    
+      <g class="anim-rise" style="animation-delay:0.28s">
+        <circle cx="584.6666666666666" cy="118" r="5" fill="#38BDF8"/>
+        <text x="596.6666666666666" y="122" font-size="13.5" fill="#F4F8FA" class="sans-b">CSS</text>
+        <text x="828" y="122" text-anchor="end" font-size="12.5" fill="#9DB2C0" class="mono">10.4%</text>
+      </g>
+    
+      <g class="anim-rise" style="animation-delay:0.33s">
+        <circle cx="38" cy="142" r="5" fill="#F97316"/>
+        <text x="50" y="146" font-size="13.5" fill="#F4F8FA" class="sans-b">HTML</text>
+        <text x="281.3333333333333" y="146" text-anchor="end" font-size="12.5" fill="#9DB2C0" class="mono">6.4%</text>
+      </g>
+    
+      <g class="anim-rise" style="animation-delay:0.38s">
+        <circle cx="311.3333333333333" cy="142" r="5" fill="#6EF2A5"/>
+        <text x="323.3333333333333" y="146" font-size="13.5" fill="#F4F8FA" class="sans-b">Python</text>
+        <text x="554.6666666666666" y="146" text-anchor="end" font-size="12.5" fill="#9DB2C0" class="mono">0.3%</text>
+      </g>
+    
+      <g class="anim-rise" style="animation-delay:0.43s">
+        <circle cx="584.6666666666666" cy="142" r="5" fill="#A78BFA"/>
+        <text x="596.6666666666666" y="146" font-size="13.5" fill="#F4F8FA" class="sans-b">PowerShell</text>
+        <text x="828" y="146" text-anchor="end" font-size="12.5" fill="#9DB2C0" class="mono">0.3%</text>
+      </g>
+    
+  
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="312" viewBox="0 0 900 312" role="img" aria-label="Santriman Studios — Digital Creative Ecosystem &amp; Fullstack Builder">
+  <title>Santriman Studios — Digital Creative Ecosystem &amp; Fullstack Builder</title>
+  <defs>
+    <clipPath id="card-clip-hero">
+      <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,270C892,286.2 872.2,306 856,306L44,306C27.8,306 8,286.2 8,270L8,42C8,25.8 27.8,6 44,6Z"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+  .display { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .title { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; }
+  .sans-b { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.04em; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+  }
+  @keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(6px) rotate(-1deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes growX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes growY {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes cellPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; transform: translateX(-120%); }
+    100% { background-position: 100% 50%; transform: translateX(220%); }
+  }
+  @keyframes rollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--end, 0px)); }
+  }
+
+  .anim-rise { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-fade { animation: fadeIn 0.7s ease-out both; }
+  .anim-float { animation: floatSlow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-float-alt { animation: floatAlt 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-spin { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-grow-x { animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
+  .anim-grow-y { animation: growY 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-cell { animation: cellPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-pulse { animation: pulseDot 2.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shimmer { animation: shimmer 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,270C892,286.2 872.2,306 856,306L44,306C27.8,306 8,286.2 8,270L8,42C8,25.8 27.8,6 44,6Z" fill="#0A0F14" stroke="#1E3040" stroke-width="1.2"/>
+  <g clip-path="url(#card-clip-hero)">
+    
+    <defs>
+      <radialGradient id="hero-orb-1" cx="80%" cy="48%" r="48%">
+        <stop offset="0%" stop-color="#18E2D0" stop-opacity="0.28"/>
+        <stop offset="50%" stop-color="#1CB0FF" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="#0A0F14" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="hero-orb-2" cx="15%" cy="18%" r="42%">
+        <stop offset="0%" stop-color="#2563EB" stop-opacity="0.24"/>
+        <stop offset="100%" stop-color="#0A0F14" stop-opacity="0"/>
+      </radialGradient>
+      <pattern id="hero-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+        <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1E3142" stroke-opacity="0.45" stroke-width="0.9"/>
+      </pattern>
+      <linearGradient id="hero-shimmer" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#18E2D0" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#18E2D0" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="900" height="316" fill="url(#hero-grid)"/>
+    <rect x="0" y="0" width="900" height="316" fill="url(#hero-orb-1)"/>
+    <rect x="0" y="0" width="900" height="316" fill="url(#hero-orb-2)"/>
+    <!-- Rotating orbital rings behind 3D emblem -->
+    <g transform="translate(719, 156)">
+      <circle r="118" fill="none" stroke="#18E2D0" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="6 10" class="anim-spin"/>
+      <circle r="88" fill="none" stroke="#1CB0FF" stroke-opacity="0.2" stroke-width="1"/>
+      <circle cx="88" cy="0" r="3.5" fill="#6EF2A5" class="anim-spin"/>
+    </g>
+    <!-- Soft glass sheen sweep -->
+    <g class="anim-shimmer" opacity="0.5">
+      <polygon points="0,0 160,0 60,340 -100,340" fill="url(#hero-shimmer)"/>
+    </g>
+  
+    <g transform="translate(8, 6)">
+      
+    <!-- Live Status Pill -->
+    <g class="anim-rise" style="animation-delay:0.05s">
+      <path d="M51,34L269,34C275.75,34 284,42.25 284,49L284,49C284,55.75 275.75,64 269,64L51,64C44.25,64 36,55.75 36,49L36,49C36,42.25 44.25,34 51,34Z" fill="#13222E" stroke="#18E2D0" stroke-opacity="0.45" stroke-width="1"/>
+      <circle cx="55" cy="49" r="4.5" fill="#6EF2A5" opacity="0.85" class="anim-pulse"/>
+      <circle cx="55" cy="49" r="4" fill="#6EF2A5"/>
+      <text x="69" y="54" font-size="11.5" fill="#F4F8FA" class="mono">BUILDING SANTRIVERSE ECOSYSTEM</text>
+    </g>
+
+    <!-- Handle Tag -->
+    <text x="36" y="102" font-size="13" fill="#18E2D0" class="mono anim-rise" style="animation-delay:0.1s">@ASKIYA · DIGITAL ECOSYSTEM</text>
+
+    <!-- Brand Headline -->
+    <text x="36" y="156" font-size="50" fill="#F4F8FA" class="display anim-rise" style="animation-delay:0.15s">Santriman Studios</text>
+
+    <!-- Tagline -->
+    <text x="36" y="191" font-size="19" fill="#9DB2C0" class="title anim-rise" style="animation-delay:0.22s">Automate. Optimize. Create.</text>
+
+    <!-- Mini Metrics Pills -->
+    <g class="anim-rise" style="animation-delay:0.3s">
+      <path d="M56,224L168,224C177,224 188,235 188,244L188,244C188,253 177,264 168,264L56,264C47,264 36,253 36,244L36,244C36,235 47,224 56,224Z" fill="#12202B" stroke="#22384C" stroke-width="1"/>
+      <text x="54" y="249" font-size="15" fill="#18E2D0" class="display">38+</text>
+      <text x="92" y="249" font-size="12" fill="#9DB2C0" class="sans-b">PROJECTS</text>
+
+      <path d="M220,224L366,224C375,224 386,235 386,244L386,244C386,253 375,264 366,264L220,264C211,264 200,253 200,244L200,244C200,235 211,224 220,224Z" fill="#12202B" stroke="#22384C" stroke-width="1"/>
+      <text x="218" y="249" font-size="15" fill="#6EF2A5" class="display">2,221</text>
+      <text x="268" y="249" font-size="12" fill="#9DB2C0" class="sans-b">CONTRIBS</text>
+
+      <path d="M418,224L546,224C555,224 566,235 566,244L566,244C566,253 555,264 546,264L418,264C409,264 398,253 398,244L398,244C398,235 409,224 418,224Z" fill="#18E2D0"/>
+      <text x="482" y="249" text-anchor="middle" font-size="12" fill="#0A0F14" class="mono">SANTRIMAN.COM ↗</text>
+    </g>
+
+    <!-- 3D Isometric Glass/Ribbon Santriman "S" Mark -->
+    <g>
+      <path d="M640,42L798,42C809.7,42 824,56.3 824,68L824,232C824,243.7 809.7,258 798,258L640,258C628.3,258 614,243.7 614,232L614,68C614,56.3 628.3,42 640,42Z" fill="#0F1C28" fill-opacity="0.72" stroke="#18E2D0" stroke-opacity="0.28" stroke-width="1.2"/>
+      
+    <g transform="translate(719, 150) scale(1.15)">
+      <defs>
+        <linearGradient id="hero-s-grad-top" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6EF9C4"/>
+          <stop offset="55%" stop-color="#18E2D0"/>
+          <stop offset="100%" stop-color="#1CB0FF"/>
+        </linearGradient>
+        <linearGradient id="hero-s-grad-mid" x1="0%" y1="0%" x2="90%" y2="100%">
+          <stop offset="0%" stop-color="#5CF7BF"/>
+          <stop offset="48%" stop-color="#18E2D0"/>
+          <stop offset="100%" stop-color="#1494FF"/>
+        </linearGradient>
+        <linearGradient id="hero-s-grad-bot" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1EDBFF"/>
+          <stop offset="100%" stop-color="#2563EB"/>
+        </linearGradient>
+        <linearGradient id="hero-s-shine" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="hero-s-glow" x="-45%" y="-45%" width="190%" height="190%">
+          <feGaussianBlur stdDeviation="12" result="blur"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.09  0 0 0 0 0.89  0 0 0 0 0.82  0 0 0 0.42 0" result="colored"/>
+          <feMerge>
+            <feMergeNode in="colored"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g filter="url(#hero-s-glow)">
+        <!-- Ambient 3D back bevel shadow -->
+        <g transform="translate(7, 8)" opacity="0.28">
+          <path d="M-4,-62 L24,-62 C31,-62 36,-57 40,-50 L56,-22 C59,-16 55,-9 48,-9 L35,-9 C29,-9 24,-13 21,-18 L-6,-62 Z" fill="#0B5E78"/>
+          <path d="M-56,-56 C-56,-63 -50,-66 -42,-66 L-18,-66 C-12,-66 -6,-62 -3,-56 L42,28 C46,36 41,45 32,45 L7,45 C0,45 -5,40 -9,34 L-53,-46 C-55,-50 -56,-53 -56,-56 Z" fill="#0A3A70"/>
+          <path d="M-50,35 C-50,30 -46,27 -40,27 L-25,27 C-20,27 -16,30 -13,34 L-2,53 C1,58 -2,64 -8,64 L-26,64 C-32,64 -36,60 -39,55 Z" fill="#0A3A70"/>
+        </g>
+
+        <!-- Main long diagonal ribbon -->
+        <g class="anim-float">
+          <path d="M-56,-56 C-56,-63 -50,-66 -42,-66 L-18,-66 C-12,-66 -6,-62 -3,-56 L42,28 C46,36 41,45 32,45 L7,45 C0,45 -5,40 -9,34 L-53,-46 C-55,-50 -56,-53 -56,-56 Z" fill="url(#hero-s-grad-mid)" stroke="#A7FFF0" stroke-opacity="0.55" stroke-width="1.4"/>
+          <path d="M-47,-59 L-17,-59 C-13,-59 -9,-56 -7,-52 L28,15 C18,10 11,4 6,-4 L-47,-59 Z" fill="url(#hero-s-shine)"/>
+        </g>
+
+        <!-- Top-right floating ribbon -->
+        <g class="anim-float-alt">
+          <path d="M-4,-62 L24,-62 C31,-62 36,-57 40,-50 L56,-22 C59,-16 55,-9 48,-9 L35,-9 C29,-9 24,-13 21,-18 L-6,-62 Z" fill="url(#hero-s-grad-top)" stroke="#C6FFF5" stroke-opacity="0.6" stroke-width="1.2"/>
+          <path d="M2,-56 L22,-56 C27,-56 31,-53 33,-48 L45,-26 C35,-30 28,-36 22,-42 Z" fill="url(#hero-s-shine)"/>
+        </g>
+
+        <!-- Bottom-left floating wedge -->
+        <g class="anim-float-alt">
+          <path d="M-50,35 C-50,30 -46,27 -40,27 L-25,27 C-20,27 -16,30 -13,34 L-2,53 C1,58 -2,64 -8,64 L-26,64 C-32,64 -36,60 -39,55 Z" fill="url(#hero-s-grad-bot)" stroke="#BAE6FD" stroke-opacity="0.55" stroke-width="1.2"/>
+          <path d="M-43,34 L-26,34 C-22,34 -19,36 -17,39 L-10,50 C-20,47 -28,42 -43,34 Z" fill="url(#hero-s-shine)"/>
+        </g>
+      </g>
+    </g>
+  
+      <text x="719" y="244" text-anchor="middle" font-size="9.5" fill="#18E2D0" fill-opacity="0.78" class="mono">3D IDENTITY · V2</text>
+    </g>
+  
+    </g>
+  </g>
+</svg>

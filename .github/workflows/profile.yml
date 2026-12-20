@@ -1,0 +1,80 @@
+name: Regenerate profile cards
+
+# Loop safety: bot commits touch only README.md, profile/dist/**, and profile/data/stats.json
+# which are excluded below, and GITHUB_TOKEN pushes do not re-trigger workflows.
+
+on:
+  schedule:
+    - cron: "47 1 * * *" # daily refresh (odd minute avoids top-of-hour queue)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - ".github/workflows/profile.yml"
+      - "!profile/dist/**"
+      - "!profile/data/stats.json"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profile-refresh
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate animated SVG cards
+        working-directory: profile
+        env:
+          # Optional classic PAT with repo + read:user to include private contribution counts
+          # (private repo names are NEVER exposed in README or stats.json).
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+        run: node src/index.mjs
+
+      - name: Run self-check tests
+        working-directory: profile
+        run: npm test
+
+      - name: Commit and push if changed
+        run: |
+          git add -A README.md profile/dist profile/data/stats.json
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh Santriman Studios profile cards"
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "Push conflict, rebasing (attempt $i)..."
+            git pull --rebase
+          done
+          git push
+
+      - name: Open tracking issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          run_url="https://github.com/$GH_REPO/actions/runs/$GITHUB_RUN_ID"
+          existing=$(gh issue list --label profile-refresh --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "Profile refresh failed again: $run_url"
+          else
+            gh label create profile-refresh --description "Automated profile card refresh" --color 18E2D0 2>/dev/null || true
+            gh issue create --title "Profile card refresh is failing" \
+              --label profile-refresh \
+              --body "The scheduled profile card regeneration failed. Latest run: $run_url"
+          fi

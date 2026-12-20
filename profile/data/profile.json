@@ -1,0 +1,198 @@
+{
+  "name": "Santriman Studios",
+  "handle": "askiya",
+  "headline": "Digital Creative Ecosystem & Fullstack Builder",
+  "tagline": "Automate. Optimize. Create.",
+  "location": "Indonesia",
+  "summary": "Building practical web apps, Google Apps Script systems, AI agent skills, WhatsApp/n8n automations, and visual digital products that help individuals, organizations, and businesses grow.",
+  "availability": "Building Santriverse Ecosystem",
+  "website": "https://santriman.com/",
+  "showcase3dUrl": "https://askiya.github.io",
+  "email": "hello@santriman.com",
+  "now": "Scaling Santriverse AI Skills, POS Pro 2026, automated WhatsApp gateways, and an interactive 3D project vault showcasing 36+ real digital builds.",
+  "vision": "Menjadi ekosistem digital kreatif terpercaya yang menghadirkan solusi teknologi dan visual untuk membantu individu, organisasi, dan bisnis berkembang di era digital.",
+  "mission": [
+    "Menyediakan layanan digital berkualitas: web apps, sistem otomatis, desain visual, dan solusi kreatif.",
+    "Membangun produk digital yang praktis, efisien, cepat, dan mudah digunakan berbagai kalangan.",
+    "Menghadirkan kualitas profesional dengan harga terjangkau dan dukungan berkelanjutan.",
+    "Mengembangkan ekosistem teknologi terintegrasi untuk kebutuhan bisnis, sekolah, klinik, dan UMKM.",
+    "Terus berinovasi dengan AI, otomasi, dan antarmuka modern agar selalu relevan."
+  ],
+  "story": {
+    "title": "Dari Fase 3M Menuju Ekosistem",
+    "quote": "Berawal dari laptop sederhana, koneksi seadanya, dan kalimat 'Makasih mas ya' — kami memilih bertumbuh membangun ekosistem digital nyata.",
+    "chapters": [
+      { "tag": "ORIGIN", "text": "Desain visual & belajar otodidak tanpa kantor besar." },
+      { "tag": "FASE 3M", "text": "'Makasih Mas, Makasih' — revisi selesai tanpa kelanjutan proyek." },
+      { "tag": "EVOLUSI", "text": "Merambah Web Apps, Google Apps Script, Monorepo, Mobile & AI Automation." }
+    ]
+  },
+  "featured_projects": [
+    {
+      "key": "santri-skills",
+      "name": "SANTRI-SKILLS",
+      "category": "AI Skills & Workflow",
+      "description": "Koleksi skill AI agent terstruktur untuk membangun web app, automasi, dan desain modern.",
+      "stack": ["JavaScript", "CSS", "AI Agents"],
+      "status": "PUBLIC · 6★",
+      "url": "https://github.com/askiya/SANTRI-SKILLS"
+    },
+    {
+      "key": "monorepo-skills",
+      "name": "MONOREPO-SKILLS",
+      "category": "Fullstack Architecture",
+      "description": "Blueprint & panduan monorepo modern untuk aplikasi web skala produksi.",
+      "stack": ["HTML", "Docker", "Next.js"],
+      "status": "PUBLIC · 2★",
+      "url": "https://github.com/askiya/MONOREPO-SKILLS"
+    },
+    {
+      "key": "pos-pro-2026",
+      "name": "POS Pro 2026",
+      "category": "SaaS & Retail",
+      "description": "Aplikasi kasir modern cepat berbasis TypeScript siap pakai untuk bisnis dan UMKM.",
+      "stack": ["TypeScript", "CSS", "Vercel"],
+      "status": "LIVE APP",
+      "url": "https://pos-pro-2026.vercel.app"
+    },
+    {
+      "key": "gas-skills",
+      "name": "GOOGLE-APPSCRIPT-SKILLS",
+      "category": "Cloud Automation",
+      "description": "Standar & toolkit engineering Google Apps Script untuk web app gratis dan tangguh.",
+      "stack": ["Apps Script", "JavaScript", "Sheets"],
+      "status": "PUBLIC",
+      "url": "https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS"
+    },
+    {
+      "key": "dentaflow",
+      "name": "Dentaflow Klinik",
+      "category": "HealthTech & CRM",
+      "description": "Sistem manajemen klinik gigi terpadu: pasien, jadwal dokter, rekam medis, dan laporan.",
+      "stack": ["Next.js", "PostgreSQL", "Responsive"],
+      "status": "STUDIO BUILD",
+      "url": "https://askiya.github.io/#dentaflow"
+    },
+    {
+      "key": "santristore",
+      "name": "SantriStore",
+      "category": "Marketplace & SaaS",
+      "description": "Platform digital store & multi-vendor marketplace dengan arsitektur siap produksi.",
+      "stack": ["Laravel", "Vite", "Tailwind"],
+      "status": "STUDIO BUILD",
+      "url": "https://askiya.github.io/#santristore"
+    },
+    {
+      "key": "n8n-wa",
+      "name": "n8n WA Gateway & Bot",
+      "category": "Automation",
+      "description": "Otomasi pesan WhatsApp, notifikasi real-time, dan bot Santriman berbasis workflow n8n.",
+      "stack": ["n8n", "Node.js", "WhatsApp API"],
+      "status": "STUDIO BUILD",
+      "url": "https://askiya.github.io/#n8n-wa-gateway"
+    },
+    {
+      "key": "smart-farm",
+      "name": "Smart Farm Platform",
+      "category": "Web & Operations",
+      "description": "Dashboard monitoring pertanian pintar untuk pencatatan data lapangan dan analitik.",
+      "stack": ["React", "Analytics", "Web App"],
+      "status": "STUDIO BUILD",
+      "url": "https://askiya.github.io/#smart-farm"
+    },
+    {
+      "key": "photobooth",
+      "name": "Photobooth Monorepo",
+      "category": "Creative Tech",
+      "description": "Aplikasi photobooth digital berbasis arsitektur monorepo untuk event & studio kreatif.",
+      "stack": ["TypeScript", "Docker", "Monorepo"],
+      "status": "STUDIO BUILD",
+      "url": "https://askiya.github.io/#photobooth-monorepo"
+    }
+  ],
+  "catalog": [
+    {
+      "cluster": "AI Skills, Automation & Bot",
+      "projects": [
+        { "id": "santri-skills", "name": "SANTRI-SKILLS", "stack": "JS · CSS · AI Skills", "type": "Public Repo", "url": "https://github.com/askiya/SANTRI-SKILLS", "summary": "Kumpulan AI skills untuk mempercepat build aplikasi & workflow modern." },
+        { "id": "monorepo-skills", "name": "MONOREPO-SKILLS", "stack": "HTML · Docker · JS", "type": "Public Repo", "url": "https://github.com/askiya/MONOREPO-SKILLS", "summary": "Panduan & blueprint monorepo production-ready." },
+        { "id": "gas-skills", "name": "GOOGLE-APPSCRIPT-SKILLS", "stack": "GAS · JS · Shell", "type": "Public Repo", "url": "https://github.com/askiya/GOOGLE-APPSCRIPT-SKILLS", "summary": "Toolkit arsitektur Google Apps Script yang aman, cepat, & rapi." },
+        { "id": "santriman-bot", "name": "Santriman Bot", "stack": "Node.js · Bot API", "type": "Internal / Studio", "url": "", "summary": "Bot otomasi layanan dan asisten digital ekosistem Santriman." },
+        { "id": "n8n-wa-gateway", "name": "n8n WA Gateway", "stack": "n8n · WhatsApp API", "type": "Automation", "url": "", "summary": "Gateway notifikasi & automasi chat WhatsApp berbasis n8n." },
+        { "id": "tools-santriverse", "name": "Tools Santriverse", "stack": "Web Tools · JS", "type": "Ecosystem", "url": "", "summary": "Utilitas produktivitas dan perangkat pendukung ekosistem Santriverse." },
+        { "id": "ternak-konten", "name": "Aplikasi Ternak Konten", "stack": "Automation · Media", "type": "Studio Build", "url": "", "summary": "Sistem produksi dan pengelolaan konten digital secara terstruktur." },
+        { "id": "pdf-generator", "name": "Aplikasi PDF Generator", "stack": "Web App · Docs/PDF", "type": "Studio Build", "url": "", "summary": "Generator dokumen dan laporan PDF otomatis dari template." }
+      ]
+    },
+    {
+      "cluster": "SaaS, POS & Marketplace",
+      "projects": [
+        { "id": "pos-pro-2026", "name": "POS Pro 2026", "stack": "TypeScript · CSS · Vercel", "type": "Live Demo", "url": "https://pos-pro-2026.vercel.app", "summary": "Aplikasi kasir modern cepat untuk ritel dan UMKM." },
+        { "id": "saas-produk-digital", "name": "SaaS My Produk Digital", "stack": "Fullstack · SaaS", "type": "Studio Build", "url": "", "summary": "Platform distribusi dan manajemen penjualan produk digital." },
+        { "id": "santristore", "name": "Website SantriStore", "stack": "Laravel · Vite · TS", "type": "Studio Build", "url": "", "summary": "Marketplace produk digital multi-vendor siap skala VPS." },
+        { "id": "sipaling-premium", "name": "Website Sipaling Premium", "stack": "Web App · Commerce", "type": "Studio Build", "url": "", "summary": "Toko layanan langganan digital dan katalog produk premium." },
+        { "id": "lapak-sepuluh", "name": "Website Lapak Sepuluh", "stack": "Web App · E-Commerce", "type": "Studio Build", "url": "", "summary": "Platform katalog & transaksi lapak online modern." },
+        { "id": "cloningan-majoo", "name": "Website POS (Majoo Style)", "stack": "Web App · POS", "type": "Prototype", "url": "", "summary": "Eksplorasi antarmuka aplikasi kasir dan operasional usaha." }
+      ]
+    },
+    {
+      "cluster": "Klinik, Instansi, HR & Operasional",
+      "projects": [
+        { "id": "dentaflow", "name": "Aplikasi Dentaflow Klinik", "stack": "Next.js · Fullstack", "type": "Studio Build", "url": "", "summary": "Manajemen klinik gigi, jadwal, pasien, dan laporan." },
+        { "id": "aplikasi-hrm", "name": "Aplikasi HRM", "stack": "Web App · HRIS", "type": "Studio Build", "url": "", "summary": "Pengelolaan SDM, kehadiran, dan administrasi karyawan." },
+        { "id": "mobile-dukcapil", "name": "Aplikasi Mobile Dukcapil", "stack": "Mobile · Web App", "type": "Studio Build", "url": "", "summary": "Konsep layanan administrasi kependudukan berbasis mobile." },
+        { "id": "absensi-siswa", "name": "Aplikasi Absensi Siswa", "stack": "GAS · HTML · Sheets", "type": "Studio Build", "url": "", "summary": "Presensi siswa ringan & real-time berbasis Google Apps Script." },
+        { "id": "e-counseling", "name": "Aplikasi E-Counseling", "stack": "Web App · Education", "type": "Studio Build", "url": "", "summary": "Sistem bimbingan konseling digital terdata." },
+        { "id": "aplikasi-keuangan", "name": "Aplikasi Keuangan", "stack": "Web App · Finance", "type": "Studio Build", "url": "", "summary": "Pencatatan arus kas, kategori transaksi, dan ringkasan saldo." },
+        { "id": "stok-gudang", "name": "Aplikasi Stok Gudang", "stack": "Apps Script · Sheets", "type": "Studio Build", "url": "", "summary": "Kontrol inventaris barang masuk-keluar & stok gudang otomatis." }
+      ]
+    },
+    {
+      "cluster": "Mobile, Startup & Creative Apps",
+      "projects": [
+        { "id": "aplikasi-gojek", "name": "Aplikasi On-Demand Ride/Delivery", "stack": "Mobile · Prototype", "type": "Prototype", "url": "", "summary": "Eksplorasi UI & alur aplikasi transportasi/kurir on-demand." },
+        { "id": "kasir-mobile", "name": "Aplikasi Kasir Mobile (Free)", "stack": "Mobile · POS", "type": "Community", "url": "", "summary": "Aplikasi kasir ringan untuk perangkat mobile UMKM." },
+        { "id": "triplethree-coffee", "name": "Triplethree Coffee Mobile", "stack": "Mobile · F&B", "type": "Client Build", "url": "", "summary": "Aplikasi pemesanan & loyalty untuk kedai kopi." },
+        { "id": "aplikasi-pbecc", "name": "Aplikasi PBECC", "stack": "Web / Mobile App", "type": "Client Build", "url": "", "summary": "Aplikasi sistem informasi & layanan terintegrasi." },
+        { "id": "photobooth-monorepo", "name": "Photobooth Monorepo", "stack": "TS · Docker · Monorepo", "type": "Studio Build", "url": "", "summary": "Sistem photobooth digital modern berbasis monorepo." },
+        { "id": "zavas-call", "name": "Aplikasi Zavas-Call", "stack": "WebRTC · App", "type": "Studio Build", "url": "", "summary": "Aplikasi komunikasi panggilan real-time berbasis web/mobile." },
+        { "id": "hu-smart-play", "name": "HU Smart Play", "stack": "Media · Interactive", "type": "Studio Build", "url": "", "summary": "Aplikasi hiburan/edukasi interaktif multimedia." },
+        { "id": "smart-farm", "name": "Website Aplikasi Smart Farm", "stack": "Web App · Dashboard", "type": "Studio Build", "url": "", "summary": "Monitoring operasional pertanian modern & visualisasi data." }
+      ]
+    },
+    {
+      "cluster": "LMS, Edukasi & Web Client",
+      "projects": [
+        { "id": "lms-appscript", "name": "Website LMS Apps Script", "stack": "GAS · HTML · Sheets", "type": "Studio Build", "url": "", "summary": "Learning Management System hemat biaya berbasis Google Workspace." },
+        { "id": "lms-digital-ppt", "name": "Website LMS Digital PPT", "stack": "Web App · Presentation", "type": "Studio Build", "url": "", "summary": "Platform belajar berbasis materi slide & presentasi digital." },
+        { "id": "lms-edu-kemasyarakatan", "name": "LMS Edu Kemasyarakatan", "stack": "Web App · LMS", "type": "Studio Build", "url": "", "summary": "Portal edukasi digital untuk program masyarakat." },
+        { "id": "website-guru", "name": "Website Guru", "stack": "Web App · Edu", "type": "Studio Build", "url": "", "summary": "Portal materi, administrasi, dan profil pendidik digital." },
+        { "id": "joseoindonesia", "name": "Website JoseoIndonesia", "stack": "Web · Company", "type": "Client Build", "url": "", "summary": "Website profil bisnis dan layanan digital." },
+        { "id": "pt-antarpulauseribu", "name": "Website PT AntarpulauSeribu", "stack": "Web · Corporate", "type": "Client Build", "url": "", "summary": "Website company profile & informasi layanan korporat." },
+        { "id": "undangan-digital", "name": "Web Undangan Digital", "stack": "HTML · CSS · Motion", "type": "Studio Build", "url": "", "summary": "Platform undangan digital responsif dengan animasi modern." },
+        { "id": "dashboard-pribadi", "name": "Dashboard Pribadi", "stack": "Web App · Analytics", "type": "Internal", "url": "", "summary": "Pusat kontrol aktivitas, metrik, dan produktivitas pribadi." },
+        { "id": "website-portofolio", "name": "Santriman Web Portfolio", "stack": "Next.js · Three.js · GSAP", "type": "Live Web", "url": "https://santriman.com/", "summary": "Website resmi & portofolio 3D interaktif Santriman Studios." }
+      ]
+    }
+  ],
+  "stack": [
+    { "group": "Core & Frontend", "items": ["JavaScript", "TypeScript", "React", "Next.js", "Tailwind", "HTML5", "CSS3", "Framer Motion"] },
+    { "group": "Backend, Data & Cloud", "items": ["Apps Script", "Node.js", "Laravel", "PHP", "Firebase", "Supabase", "PostgreSQL", "Docker"] },
+    { "group": "Automation & 3D", "items": ["n8n", "WhatsApp API", "Three.js", "Blender", "Figma", "Adobe CC", "Lua", "Git / Actions"] }
+  ],
+  "socials": [
+    { "label": "Website", "handle": "santriman.com", "url": "https://santriman.com/", "icon": "globe" },
+    { "label": "3D Showcase", "handle": "Interactive Vault", "url": "https://askiya.github.io", "icon": "cube" },
+    { "label": "TikTok", "handle": "@santriman.id", "url": "https://www.tiktok.com/@santriman.id", "icon": "tiktok" },
+    { "label": "Instagram", "handle": "@santriman.id", "url": "https://www.instagram.com/santriman.id/", "icon": "instagram" },
+    { "label": "YouTube", "handle": "@SantriManOfficial", "url": "https://www.youtube.com/@SantriManOfficial-cf6tf", "icon": "youtube" },
+    { "label": "Facebook", "handle": "santriman.id", "url": "https://www.facebook.com/santriman.id", "icon": "facebook" },
+    { "label": "GitHub", "handle": "@askiya", "url": "https://github.com/askiya", "icon": "github" },
+    { "label": "Email", "handle": "hello@santriman.com", "url": "mailto:hello@santriman.com", "icon": "mail" }
+  ],
+  "projects_auto": {
+    "enabled": true,
+    "limit": 4,
+    "exclude": ["askiya", "askiya.github.io"]
+  }
+}

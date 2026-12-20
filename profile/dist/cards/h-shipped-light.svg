@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" role="img" aria-label="Recently Shipped Public Repos">
+  <title>Recently Shipped Public Repos</title>
+  <defs>
+    <clipPath id="card-clip-h-shipped-light">
+      <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,54C892,70.2 872.2,90 856,90L44,90C27.8,90 8,70.2 8,54L8,42C8,25.8 27.8,6 44,6Z"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+  .display { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .title { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; }
+  .sans-b { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.04em; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+  }
+  @keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(6px) rotate(-1deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes growX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes growY {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes cellPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; transform: translateX(-120%); }
+    100% { background-position: 100% 50%; transform: translateX(220%); }
+  }
+  @keyframes rollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--end, 0px)); }
+  }
+
+  .anim-rise { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-fade { animation: fadeIn 0.7s ease-out both; }
+  .anim-float { animation: floatSlow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-float-alt { animation: floatAlt 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-spin { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-grow-x { animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
+  .anim-grow-y { animation: growY 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-cell { animation: cellPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-pulse { animation: pulseDot 2.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shimmer { animation: shimmer 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,54C892,70.2 872.2,90 856,90L44,90C27.8,90 8,70.2 8,54L8,42C8,25.8 27.8,6 44,6Z" fill="#F2F6F8" stroke="#D8E3E9" stroke-width="1.2"/>
+  <g clip-path="url(#card-clip-h-shipped-light)">
+    
+    <g transform="translate(8, 6)">
+      
+        <text x="28" y="34" font-size="10.5" fill="#0B7A75" class="mono">AUTO-SYNCED FROM GITHUB API</text>
+        <text x="28" y="62" font-size="24" fill="#0A0F14" class="display">Recently Shipped Public Repos</text>
+        <path d="M712,28L842,28C848.3,28 856,35.7 856,42L856,42C856,48.3 848.3,56 842,56L712,56C705.7,56 698,48.3 698,42L698,42C698,35.7 705.7,28 712,28Z" fill="#FFFFFF" stroke="#D8E3E9" stroke-width="1"/>
+        <text x="777" y="46" text-anchor="middle" font-size="10.5" fill="#475966" class="mono">5 OWN · 136 FORKS</text>
+      
+    </g>
+  </g>
+</svg>

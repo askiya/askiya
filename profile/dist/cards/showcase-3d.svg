@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="170" viewBox="0 0 900 170" role="img" aria-label="Interactive 3D Portfolio Showcase">
+  <title>Interactive 3D Portfolio Showcase</title>
+  <defs>
+    <clipPath id="card-clip-showcase-3d">
+      <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,128C892,144.2 872.2,164 856,164L44,164C27.8,164 8,144.2 8,128L8,42C8,25.8 27.8,6 44,6Z"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+  .display { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .title { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; }
+  .sans-b { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.04em; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+  }
+  @keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(6px) rotate(-1deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes growX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes growY {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes cellPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; transform: translateX(-120%); }
+    100% { background-position: 100% 50%; transform: translateX(220%); }
+  }
+  @keyframes rollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--end, 0px)); }
+  }
+
+  .anim-rise { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-fade { animation: fadeIn 0.7s ease-out both; }
+  .anim-float { animation: floatSlow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-float-alt { animation: floatAlt 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-spin { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-grow-x { animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
+  .anim-grow-y { animation: growY 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-cell { animation: cellPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-pulse { animation: pulseDot 2.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shimmer { animation: shimmer 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,128C892,144.2 872.2,164 856,164L44,164C27.8,164 8,144.2 8,128L8,42C8,25.8 27.8,6 44,6Z" fill="#0B1622" stroke="#1E3A4D" stroke-width="1.2"/>
+  <g clip-path="url(#card-clip-showcase-3d)">
+    
+    <defs>
+      <radialGradient id="s3d-glow" cx="82%" cy="50%" r="42%">
+        <stop offset="0%" stop-color="#18E2D0" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#0B1622" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect x="0" y="0" width="900" height="174" fill="url(#s3d-glow)"/>
+    <!-- Isometric wireframe cubes floating right side -->
+    <g transform="translate(709, 82)" class="anim-float">
+      <polygon points="0,-46 42,-24 0,-2 -42,-24" fill="#18E2D0" fill-opacity="0.24" stroke="#18E2D0" stroke-width="1.4"/>
+      <polygon points="0,-2 42,-24 42,24 0,46" fill="#2563EB" fill-opacity="0.35" stroke="#1CB0FF" stroke-width="1.2"/>
+      <polygon points="0,-2 -42,-24 -42,24 0,46" fill="#0FA8A8" fill-opacity="0.3" stroke="#6EF2A5" stroke-width="1.2"/>
+    </g>
+    <g transform="translate(792, 52) scale(0.45)" class="anim-float-alt">
+      <polygon points="0,-46 42,-24 0,-2 -42,-24" fill="#6EF2A5" fill-opacity="0.32" stroke="#6EF2A5" stroke-width="2"/>
+      <polygon points="0,-2 42,-24 42,24 0,46" fill="#1CB0FF" fill-opacity="0.32" stroke="#18E2D0" stroke-width="1.8"/>
+      <polygon points="0,-2 -42,-24 -42,24 0,46" fill="#2563EB" fill-opacity="0.38" stroke="#18E2D0" stroke-width="1.8"/>
+    </g>
+  
+    <g transform="translate(8, 6)">
+      
+    <text x="32" y="38" font-size="10.5" fill="#18E2D0" class="mono">INTERACTIVE 3D WEB · LAYER 2</text>
+    <text x="32" y="76" font-size="29" fill="#F4F8FA" class="display">Explore 38+ Builds in 3D &amp; Motion</text>
+    <text x="32" y="102" font-size="13.5" fill="#9EC2D6" class="sans">Full Framer Motion transitions · Three.js 3D sculpture &quot;S&quot; logo · live GitHub stats sync</text>
+
+    <path d="M47,114L263,114C269.75,114 278,122.25 278,129L278,129C278,135.75 269.75,144 263,144L47,144C40.25,144 32,135.75 32,129L32,129C32,122.25 40.25,114 47,114Z" fill="#18E2D0"/>
+    <g transform="translate(48, 120) scale(0.708)"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7L12 2.5Z" fill="none" stroke="#0A0F14" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12 20.5 7M12 12v9.5M12 12 3.5 7" fill="none" stroke="#0A0F14" stroke-width="1.6" stroke-linejoin="round"/></g>
+    <text x="74" y="133" font-size="11" fill="#0A0F14" class="mono">LAUNCH 3D SHOWCASE ↗</text>
+  
+    </g>
+  </g>
+</svg>

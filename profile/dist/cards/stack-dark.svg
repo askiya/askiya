@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="228" viewBox="0 0 900 228" role="img" aria-label="Tech Stack &amp; Tools">
+  <title>Tech Stack &amp; Tools</title>
+  <defs>
+    <clipPath id="card-clip-stack-dark">
+      <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,186C892,202.2 872.2,222 856,222L44,222C27.8,222 8,202.2 8,186L8,42C8,25.8 27.8,6 44,6Z"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+  .display { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .title { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; }
+  .sans-b { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.04em; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+  }
+  @keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(6px) rotate(-1deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes growX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes growY {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes cellPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; transform: translateX(-120%); }
+    100% { background-position: 100% 50%; transform: translateX(220%); }
+  }
+  @keyframes rollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--end, 0px)); }
+  }
+
+  .anim-rise { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-fade { animation: fadeIn 0.7s ease-out both; }
+  .anim-float { animation: floatSlow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-float-alt { animation: floatAlt 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-spin { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-grow-x { animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
+  .anim-grow-y { animation: growY 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-cell { animation: cellPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-pulse { animation: pulseDot 2.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shimmer { animation: shimmer 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  <path d="M44,6L856,6C872.2,6 892,25.8 892,42L892,186C892,202.2 872.2,222 856,222L44,222C27.8,222 8,202.2 8,186L8,42C8,25.8 27.8,6 44,6Z" fill="#121922" stroke="#23303F" stroke-width="1.2"/>
+  <g clip-path="url(#card-clip-stack-dark)">
+    
+    <g transform="translate(8, 6)">
+      
+          <text x="28" y="34" font-size="10.5" fill="#FFB020" class="mono">TECH STACK &amp; CREATIVE TOOLS</text>
+          
+            <text x="28" y="70" font-size="11.5" fill="#9DB2C0" class="mono">CORE &amp; FRONTEND</text>
+            
+                <g class="anim-rise" style="animation-delay:0.00s">
+                  <path d="M200,52L270,52C273.6,52 278,56.4 278,60L278,72C278,75.6 273.6,80 270,80L200,80C196.4,80 192,75.6 192,72L192,60C192,56.4 196.4,52 200,52Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="203" cy="66" r="3.1" fill="#18E2D0"/>
+                  <text x="211" y="70" font-size="10.2" fill="#F4F8FA" class="sans-b">JavaScript</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.03s">
+                  <path d="M292,52L362,52C365.6,52 370,56.4 370,60L370,72C370,75.6 365.6,80 362,80L292,80C288.4,80 284,75.6 284,72L284,60C284,56.4 288.4,52 292,52Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="295" cy="66" r="3.1" fill="#2563EB"/>
+                  <text x="303" y="70" font-size="10.2" fill="#F4F8FA" class="sans-b">TypeScript</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.06s">
+                  <path d="M384,52L423,52C426.6,52 431,56.4 431,60L431,72C431,75.6 426.6,80 423,80L384,80C380.4,80 376,75.6 376,72L376,60C376,56.4 380.4,52 384,52Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="387" cy="66" r="3.1" fill="#6EF2A5"/>
+                  <text x="395" y="70" font-size="10.2" fill="#F4F8FA" class="sans-b">React</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.09s">
+                  <path d="M445,52L496,52C499.6,52 504,56.4 504,60L504,72C504,75.6 499.6,80 496,80L445,80C441.4,80 437,75.6 437,72L437,60C437,56.4 441.4,52 445,52Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="448" cy="66" r="3.1" fill="#FFB020"/>
+                  <text x="456" y="70" font-size="10.2" fill="#F4F8FA" class="sans-b">Next.js</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.12s">
+                  <path d="M518,52L576,52C579.6,52 584,56.4 584,60L584,72C584,75.6 579.6,80 576,80L518,80C514.4,80 510,75.6 510,72L510,60C510,56.4 514.4,52 518,52Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="521" cy="66" r="3.1" fill="#FF5A5F"/>
+                  <text x="529" y="70" font-size="10.2" fill="#F4F8FA" class="sans-b">Tailwind</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.15s">
+                  <path d="M598,52L637,52C640.6,52 645,56.4 645,60L645,72C645,75.6 640.6,80 637,80L598,80C594.4,80 590,75.6 590,72L590,60C590,56.4 594.4,52 598,52Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="601" cy="66" r="3.1" fill="#1CB0FF"/>
+                  <text x="609" y="70" font-size="10.2" fill="#F4F8FA" class="sans-b">HTML5</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.18s">
+                  <path d="M659,52L692,52C695.6,52 700,56.4 700,60L700,72C700,75.6 695.6,80 692,80L659,80C655.4,80 651,75.6 651,72L651,60C651,56.4 655.4,52 659,52Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="662" cy="66" r="3.1" fill="#5B4BFF"/>
+                  <text x="670" y="70" font-size="10.2" fill="#F4F8FA" class="sans-b">CSS3</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.21s">
+                  <path d="M714,52L803,52C806.6,52 811,56.4 811,60L811,72C811,75.6 806.6,80 803,80L714,80C710.4,80 706,75.6 706,72L706,60C706,56.4 710.4,52 714,52Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="717" cy="66" r="3.1" fill="#0FA8A8"/>
+                  <text x="725" y="70" font-size="10.2" fill="#F4F8FA" class="sans-b">Framer Motion</text>
+                </g>
+              
+          
+            <text x="28" y="118" font-size="11.5" fill="#9DB2C0" class="mono">BACKEND, DATA &amp; CLOUD</text>
+            
+                <g class="anim-rise" style="animation-delay:0.08s">
+                  <path d="M200,100L276,100C279.6,100 284,104.4 284,108L284,120C284,123.6 279.6,128 276,128L200,128C196.4,128 192,123.6 192,120L192,108C192,104.4 196.4,100 200,100Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="203" cy="114" r="3.1" fill="#FFB020"/>
+                  <text x="211" y="118" font-size="10.2" fill="#F4F8FA" class="sans-b">Apps Script</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.11s">
+                  <path d="M298,100L349,100C352.6,100 357,104.4 357,108L357,120C357,123.6 352.6,128 349,128L298,128C294.4,128 290,123.6 290,120L290,108C290,104.4 294.4,100 298,100Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="301" cy="114" r="3.1" fill="#FF5A5F"/>
+                  <text x="309" y="118" font-size="10.2" fill="#F4F8FA" class="sans-b">Node.js</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.14s">
+                  <path d="M371,100L422,100C425.6,100 430,104.4 430,108L430,120C430,123.6 425.6,128 422,128L371,128C367.4,128 363,123.6 363,120L363,108C363,104.4 367.4,100 371,100Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="374" cy="114" r="3.1" fill="#1CB0FF"/>
+                  <text x="382" y="118" font-size="10.2" fill="#F4F8FA" class="sans-b">Laravel</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.17s">
+                  <path d="M444,100L476,100C479.6,100 484,104.4 484,108L484,120C484,123.6 479.6,128 476,128L444,128C440.4,128 436,123.6 436,120L436,108C436,104.4 440.4,100 444,100Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="447" cy="114" r="3.1" fill="#5B4BFF"/>
+                  <text x="455" y="118" font-size="10.2" fill="#F4F8FA" class="sans-b">PHP</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.20s">
+                  <path d="M498,100L556,100C559.6,100 564,104.4 564,108L564,120C564,123.6 559.6,128 556,128L498,128C494.4,128 490,123.6 490,120L490,108C490,104.4 494.4,100 498,100Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="501" cy="114" r="3.1" fill="#0FA8A8"/>
+                  <text x="509" y="118" font-size="10.2" fill="#F4F8FA" class="sans-b">Firebase</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.23s">
+                  <path d="M578,100L636,100C639.6,100 644,104.4 644,108L644,120C644,123.6 639.6,128 636,128L578,128C574.4,128 570,123.6 570,120L570,108C570,104.4 574.4,100 578,100Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="581" cy="114" r="3.1" fill="#18E2D0"/>
+                  <text x="589" y="118" font-size="10.2" fill="#F4F8FA" class="sans-b">Supabase</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.26s">
+                  <path d="M658,100L728,100C731.6,100 736,104.4 736,108L736,120C736,123.6 731.6,128 728,128L658,128C654.4,128 650,123.6 650,120L650,108C650,104.4 654.4,100 658,100Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="661" cy="114" r="3.1" fill="#18E2D0"/>
+                  <text x="669" y="118" font-size="10.2" fill="#F4F8FA" class="sans-b">PostgreSQL</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.29s">
+                  <path d="M750,100L795,100C798.6,100 803,104.4 803,108L803,120C803,123.6 798.6,128 795,128L750,128C746.4,128 742,123.6 742,120L742,108C742,104.4 746.4,100 750,100Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="753" cy="114" r="3.1" fill="#2563EB"/>
+                  <text x="761" y="118" font-size="10.2" fill="#F4F8FA" class="sans-b">Docker</text>
+                </g>
+              
+          
+            <text x="28" y="166" font-size="11.5" fill="#9DB2C0" class="mono">AUTOMATION &amp; 3D</text>
+            
+                <g class="anim-rise" style="animation-delay:0.16s">
+                  <path d="M200,148L232,148C235.6,148 240,152.4 240,156L240,168C240,171.6 235.6,176 232,176L200,176C196.4,176 192,171.6 192,168L192,156C192,152.4 196.4,148 200,148Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="203" cy="162" r="3.1" fill="#5B4BFF"/>
+                  <text x="211" y="166" font-size="10.2" fill="#F4F8FA" class="sans-b">n8n</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.19s">
+                  <path d="M254,148L336,148C339.6,148 344,152.4 344,156L344,168C344,171.6 339.6,176 336,176L254,176C250.4,176 246,171.6 246,168L246,156C246,152.4 250.4,148 254,148Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="257" cy="162" r="3.1" fill="#0FA8A8"/>
+                  <text x="265" y="166" font-size="10.2" fill="#F4F8FA" class="sans-b">WhatsApp API</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.22s">
+                  <path d="M358,148L416,148C419.6,148 424,152.4 424,156L424,168C424,171.6 419.6,176 416,176L358,176C354.4,176 350,171.6 350,168L350,156C350,152.4 354.4,148 358,148Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="361" cy="162" r="3.1" fill="#18E2D0"/>
+                  <text x="369" y="166" font-size="10.2" fill="#F4F8FA" class="sans-b">Three.js</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.25s">
+                  <path d="M438,148L489,148C492.6,148 497,152.4 497,156L497,168C497,171.6 492.6,176 489,176L438,176C434.4,176 430,171.6 430,168L430,156C430,152.4 434.4,148 438,148Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="441" cy="162" r="3.1" fill="#18E2D0"/>
+                  <text x="449" y="166" font-size="10.2" fill="#F4F8FA" class="sans-b">Blender</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.28s">
+                  <path d="M511,148L550,148C553.6,148 558,152.4 558,156L558,168C558,171.6 553.6,176 550,176L511,176C507.4,176 503,171.6 503,168L503,156C503,152.4 507.4,148 511,148Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="514" cy="162" r="3.1" fill="#2563EB"/>
+                  <text x="522" y="166" font-size="10.2" fill="#F4F8FA" class="sans-b">Figma</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.31s">
+                  <path d="M572,148L630,148C633.6,148 638,152.4 638,156L638,168C638,171.6 633.6,176 630,176L572,176C568.4,176 564,171.6 564,168L564,156C564,152.4 568.4,148 572,148Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="575" cy="162" r="3.1" fill="#6EF2A5"/>
+                  <text x="583" y="166" font-size="10.2" fill="#F4F8FA" class="sans-b">Adobe CC</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.34s">
+                  <path d="M652,148L684,148C687.6,148 692,152.4 692,156L692,168C692,171.6 687.6,176 684,176L652,176C648.4,176 644,171.6 644,168L644,156C644,152.4 648.4,148 652,148Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="655" cy="162" r="3.1" fill="#FFB020"/>
+                  <text x="663" y="166" font-size="10.2" fill="#F4F8FA" class="sans-b">Lua</text>
+                </g>
+              
+                <g class="anim-rise" style="animation-delay:0.37s">
+                  <path d="M706,148L795,148C798.6,148 803,152.4 803,156L803,168C803,171.6 798.6,176 795,176L706,176C702.4,176 698,171.6 698,168L698,156C698,152.4 702.4,148 706,148Z" fill="#18222E" stroke="#23303F" stroke-width="1"/>
+                  <circle cx="709" cy="162" r="3.1" fill="#FF5A5F"/>
+                  <text x="717" y="166" font-size="10.2" fill="#F4F8FA" class="sans-b">Git / Actions</text>
+                </g>
+              
+          
+        
+    </g>
+  </g>
+</svg>

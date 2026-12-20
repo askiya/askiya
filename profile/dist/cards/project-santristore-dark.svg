@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="210" viewBox="0 0 300 210" role="img" aria-label="SantriStore">
+  <title>SantriStore</title>
+  <defs>
+    <clipPath id="card-clip-project-santristore-dark">
+      <path d="M44,6L256,6C272.2,6 292,25.8 292,42L292,168C292,184.2 272.2,204 256,204L44,204C27.8,204 8,184.2 8,168L8,42C8,25.8 27.8,6 44,6Z"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+  .display { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .title { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; }
+  .sans-b { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.04em; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+  }
+  @keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(6px) rotate(-1deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes growX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes growY {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes cellPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; transform: translateX(-120%); }
+    100% { background-position: 100% 50%; transform: translateX(220%); }
+  }
+  @keyframes rollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--end, 0px)); }
+  }
+
+  .anim-rise { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-fade { animation: fadeIn 0.7s ease-out both; }
+  .anim-float { animation: floatSlow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-float-alt { animation: floatAlt 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-spin { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-grow-x { animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
+  .anim-grow-y { animation: growY 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-cell { animation: cellPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-pulse { animation: pulseDot 2.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shimmer { animation: shimmer 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  <path d="M44,6L256,6C272.2,6 292,25.8 292,42L292,168C292,184.2 272.2,204 256,204L44,204C27.8,204 8,184.2 8,168L8,42C8,25.8 27.8,6 44,6Z" fill="#121922" stroke="#23303F" stroke-width="1.2"/>
+  <g clip-path="url(#card-clip-project-santristore-dark)">
+    
+    <g transform="translate(8, 6)">
+      
+          <!-- Accent top bar -->
+          <path d="M23,18L53,18C54.35,18 56,19.65 56,21L56,21C56,22.35 54.35,24 53,24L23,24C21.65,24 20,22.35 20,21L20,21C20,19.65 21.65,18 23,18Z" fill="#1CB0FF"/>
+          <path d="M179,12L253,12C257.95,12 264,18.05 264,23L264,23C264,27.95 257.95,34 253,34L179,34C174.05,34 168,27.95 168,23L168,23C168,18.05 174.05,12 179,12Z" fill="#1CB0FF"/>
+          <text x="216" y="27" text-anchor="middle" font-size="8.8" fill="#FFFFFF" class="mono">STUDIO BUILD</text>
+
+          <text x="20" y="56" font-size="9.8" fill="#6A8091" class="mono">MARKETPLACE &amp; SAAS</text>
+          <text x="20" y="84" font-size="18.5" fill="#F4F8FA" class="display">SantriStore</text>
+          <text x="20" y="109" font-size="12" fill="#9DB2C0" class="sans">Platform digital store &amp;</text>
+          <text x="20" y="126" font-size="12" fill="#9DB2C0" class="sans">multi-vendor marketplace dengan…</text>
+          <path d="M26,154L77,154C79.7,154 83,157.3 83,160L83,170C83,172.7 79.7,176 77,176L26,176C23.3,176 20,172.7 20,170L20,160C20,157.3 23.3,154 26,154Z" fill="#223041"/><text x="51.5" y="169" text-anchor="middle" font-size="9.5" fill="#D5E4EF" class="mono">Laravel</text><path d="M95,154L129,154C131.7,154 135,157.3 135,160L135,170C135,172.7 131.7,176 129,176L95,176C92.3,176 89,172.7 89,170L89,160C89,157.3 92.3,154 95,154Z" fill="#223041"/><text x="112" y="169" text-anchor="middle" font-size="9.5" fill="#D5E4EF" class="mono">Vite</text><path d="M147,154L204,154C206.7,154 210,157.3 210,160L210,170C210,172.7 206.7,176 204,176L147,176C144.3,176 141,172.7 141,170L141,160C141,157.3 144.3,154 147,154Z" fill="#223041"/><text x="175.5" y="169" text-anchor="middle" font-size="9.5" fill="#D5E4EF" class="mono">Tailwind</text>
+        
+    </g>
+  </g>
+</svg>

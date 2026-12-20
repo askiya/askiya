@@ -1,0 +1,15 @@
+{
+  "name": "askiya-profile-generator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dynamic animated Bento/Wrapped SVG profile README generator for Santriman Studios (askiya)",
+  "scripts": {
+    "build": "node src/index.mjs",
+    "build:offline": "node src/index.mjs --offline",
+    "test": "node --test test/selfcheck.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

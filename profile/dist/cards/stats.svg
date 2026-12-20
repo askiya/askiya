@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="450" height="268" viewBox="0 0 450 268" role="img" aria-label="GitHub Stats — 2,221 contributions">
+  <title>GitHub Stats — 2,221 contributions</title>
+  <defs>
+    <clipPath id="card-clip-stats">
+      <path d="M44,6L406,6C422.2,6 442,25.8 442,42L442,226C442,242.2 422.2,262 406,262L44,262C27.8,262 8,242.2 8,226L8,42C8,25.8 27.8,6 44,6Z"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+  .display { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+  .title { font-family: 'Bricolage Grotesque', 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+  .sans { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 400; }
+  .sans-b { font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; font-weight: 600; }
+  .mono { font-family: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 500; letter-spacing: 0.04em; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(2.1); opacity: 0; }
+  }
+  @keyframes floatSlow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-7px) rotate(0.8deg); }
+  }
+  @keyframes floatAlt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(6px) rotate(-1deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes growX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes growY {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+  @keyframes cellPop {
+    from { opacity: 0; transform: scale(0.3); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; transform: translateX(-120%); }
+    100% { background-position: 100% 50%; transform: translateX(220%); }
+  }
+  @keyframes rollUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(var(--end, 0px)); }
+  }
+
+  .anim-rise { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-fade { animation: fadeIn 0.7s ease-out both; }
+  .anim-float { animation: floatSlow 5.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-float-alt { animation: floatAlt 6.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-spin { animation: spinSlow 24s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-grow-x { animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
+  .anim-grow-y { animation: growY 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-cell { animation: cellPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-pulse { animation: pulseDot 2.1s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shimmer { animation: shimmer 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+  <path d="M44,6L406,6C422.2,6 442,25.8 442,42L442,226C442,242.2 422.2,262 406,262L44,262C27.8,262 8,242.2 8,226L8,42C8,25.8 27.8,6 44,6Z" fill="#2563EB"/>
+  <g clip-path="url(#card-clip-stats)">
+    
+    <circle cx="444" cy="10" r="145" fill="#FFFFFF" fill-opacity="0.06"/>
+    <circle cx="40" cy="280" r="110" fill="#6EF2A5" fill-opacity="0.1"/>
+  
+    <g transform="translate(8, 6)">
+      
+    <text x="28" y="38" font-size="11" fill="#C7DBFF" class="mono">GITHUB PULSE · ALL TIME</text>
+    <path d="M312,20L396,20C401.4,20 408,26.6 408,32L408,32C408,37.4 401.4,44 396,44L312,44C306.6,44 300,37.4 300,32L300,32C300,26.6 306.6,20 312,20Z" fill="#6EF2A5"/>
+    <text x="354" y="36" text-anchor="middle" font-size="10.5" fill="#0A0F14" class="mono">LIVE SYNC</text>
+
+    <!-- Big Odometer Roll Metric -->
+    <defs><clipPath id="clip-contribs"><rect x="24.0" y="55.6" width="152.7" height="62"/></clipPath></defs><g clip-path="url(#clip-contribs)"><style>@keyframes roll_contribs_0{from{transform:translateY(124px)}to{transform:translateY(0)}}.roll_contribs_0{animation:roll_contribs_0 0.95s cubic-bezier(0.16,1,0.3,1) 0.08s both;}</style><g class="roll_contribs_0"><text x="44.2" y="-22.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">0</text><text x="44.2" y="40.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">1</text><text x="44.2" y="102.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">2</text><text x="44.2" y="164.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">3</text><text x="44.2" y="226.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">4</text><text x="44.2" y="288.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">5</text><text x="44.2" y="350.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">6</text><text x="44.2" y="412.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">7</text><text x="44.2" y="474.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">8</text><text x="44.2" y="536.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">9</text></g><text x="68.0" y="102.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">,</text><style>@keyframes roll_contribs_1{from{transform:translateY(124px)}to{transform:translateY(0)}}.roll_contribs_1{animation:roll_contribs_1 0.95s cubic-bezier(0.16,1,0.3,1) 0.14s both;}</style><g class="roll_contribs_1"><text x="91.7" y="-22.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">0</text><text x="91.7" y="40.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">1</text><text x="91.7" y="102.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">2</text><text x="91.7" y="164.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">3</text><text x="91.7" y="226.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">4</text><text x="91.7" y="288.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">5</text><text x="91.7" y="350.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">6</text><text x="91.7" y="412.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">7</text><text x="91.7" y="474.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">8</text><text x="91.7" y="536.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">9</text></g><style>@keyframes roll_contribs_2{from{transform:translateY(124px)}to{transform:translateY(0)}}.roll_contribs_2{animation:roll_contribs_2 0.95s cubic-bezier(0.16,1,0.3,1) 0.20s both;}</style><g class="roll_contribs_2"><text x="124.1" y="-22.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">0</text><text x="124.1" y="40.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">1</text><text x="124.1" y="102.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">2</text><text x="124.1" y="164.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">3</text><text x="124.1" y="226.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">4</text><text x="124.1" y="288.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">5</text><text x="124.1" y="350.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">6</text><text x="124.1" y="412.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">7</text><text x="124.1" y="474.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">8</text><text x="124.1" y="536.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">9</text></g><style>@keyframes roll_contribs_3{from{transform:translateY(62px)}to{transform:translateY(0)}}.roll_contribs_3{animation:roll_contribs_3 0.95s cubic-bezier(0.16,1,0.3,1) 0.26s both;}</style><g class="roll_contribs_3"><text x="156.5" y="40.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">0</text><text x="156.5" y="102.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">1</text><text x="156.5" y="164.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">2</text><text x="156.5" y="226.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">3</text><text x="156.5" y="288.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">4</text><text x="156.5" y="350.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">5</text><text x="156.5" y="412.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">6</text><text x="156.5" y="474.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">7</text><text x="156.5" y="536.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">8</text><text x="156.5" y="598.0" text-anchor="middle" font-size="54" fill="#F8FAFC" class="display">9</text></g></g>
+    <text x="28" y="126" font-size="14" fill="#C7DBFF" class="sans-b">Total contributions across GitHub (2,220 in the last year)</text>
+
+    <!-- 4 Concentric Sub-tiles -->
+    <g class="anim-rise" style="animation-delay:0.25s">
+      <path d="M40,150L99,150C106.2,150 115,158.8 115,166L115,216C115,223.2 106.2,232 99,232L40,232C32.8,232 24,223.2 24,216L24,166C24,158.8 32.8,150 40,150Z" fill="#FFFFFF" fill-opacity="0.12"/>
+      <text x="36" y="176" font-size="10" fill="#C7DBFF" class="mono">STUDIO</text>
+      <text x="36" y="212" font-size="28" fill="#F8FAFC" class="display">38+</text>
+
+      <path d="M141,150L200,150C207.2,150 216,158.8 216,166L216,216C216,223.2 207.2,232 200,232L141,232C133.8,232 125,223.2 125,216L125,166C125,158.8 133.8,150 141,150Z" fill="#FFFFFF" fill-opacity="0.12"/>
+      <text x="137" y="176" font-size="10" fill="#C7DBFF" class="mono">ACTIVE</text>
+      <text x="137" y="212" font-size="28" fill="#F8FAFC" class="display">147</text>
+
+      <path d="M242,150L301,150C308.2,150 317,158.8 317,166L317,216C317,223.2 308.2,232 301,232L242,232C234.8,232 226,223.2 226,216L226,166C226,158.8 234.8,150 242,150Z" fill="#FFFFFF" fill-opacity="0.12"/>
+      <text x="238" y="176" font-size="10" fill="#C7DBFF" class="mono">BEST DAY</text>
+      <text x="238" y="212" font-size="28" fill="#F8FAFC" class="display">204</text>
+
+      <path d="M343,150L394,150C401.2,150 410,158.8 410,166L410,216C410,223.2 401.2,232 394,232L343,232C335.8,232 327,223.2 327,216L327,166C327,158.8 335.8,150 343,150Z" fill="#FFFFFF" fill-opacity="0.12"/>
+      <text x="339" y="176" font-size="10" fill="#C7DBFF" class="mono">STARS</text>
+      <text x="339" y="212" font-size="28" fill="#6EF2A5" class="display">8</text>
+    </g>
+  
+    </g>
+  </g>
+</svg>
