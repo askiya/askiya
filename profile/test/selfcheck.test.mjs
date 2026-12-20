@@ -38,6 +38,9 @@ test("all generated SVG cards pass strict security, size, and squircle rules", a
     assert.doesNotMatch(content, /\brx="/i, `${file} must use squircle paths, not raw rx=`);
     assert.doesNotMatch(content, /https?:\/\/(?!www\.w3\.org\/2000\/svg)/i, `${file} must not embed external URLs`);
     assert.match(content, /prefers-reduced-motion:\s*reduce/, `${file} missing reduced-motion guard`);
+    const openSvg = (content.match(/<svg\b/gi) || []).length;
+    const closeSvg = (content.match(/<\/svg>/gi) || []).length;
+    assert.equal(openSvg, closeSvg, `${file} has unbalanced <svg> tags (${openSvg} vs ${closeSvg})`);
   }
 });
 

@@ -180,14 +180,19 @@
     { "group": "Backend, Data & Cloud", "items": ["Apps Script", "Node.js", "Laravel", "PHP", "Firebase", "Supabase", "PostgreSQL", "Docker"] },
     { "group": "Automation & 3D", "items": ["n8n", "WhatsApp API", "Three.js", "Blender", "Figma", "Adobe CC", "Lua", "Git / Actions"] }
   ],
+  "skillicons": {
+    "Frontend & Core": ["js", "ts", "react", "nextjs", "tailwind", "html", "css", "nodejs"],
+    "Backend & Data": ["laravel", "php", "firebase", "supabase", "postgres", "docker", "git", "github"],
+    "3D, Design & Tools": ["threejs", "blender", "figma", "ps", "ai", "lua", "githubactions", "vscode"]
+  },
   "socials": [
     { "label": "Website", "handle": "santriman.com", "url": "https://santriman.com/", "icon": "globe" },
-    { "label": "3D Showcase", "handle": "Interactive Vault", "url": "https://askiya.github.io", "icon": "cube" },
-    { "label": "TikTok", "handle": "@santriman.id", "url": "https://www.tiktok.com/@santriman.id", "icon": "tiktok" },
-    { "label": "Instagram", "handle": "@santriman.id", "url": "https://www.instagram.com/santriman.id/", "icon": "instagram" },
-    { "label": "YouTube", "handle": "@SantriManOfficial", "url": "https://www.youtube.com/@SantriManOfficial-cf6tf", "icon": "youtube" },
-    { "label": "Facebook", "handle": "santriman.id", "url": "https://www.facebook.com/santriman.id", "icon": "facebook" },
-    { "label": "GitHub", "handle": "@askiya", "url": "https://github.com/askiya", "icon": "github" },
+    { "label": "3D Showcase", "handle": "askiya.github.io", "url": "https://askiya.github.io", "icon": "box" },
+    { "label": "TikTok", "handle": "@santriman.id", "url": "https://www.tiktok.com/@santriman.id", "icon": "clapperboard" },
+    { "label": "Instagram", "handle": "@santriman.id", "url": "https://www.instagram.com/santriman.id/", "icon": "camera" },
+    { "label": "YouTube", "handle": "@SantriManOfficial", "url": "https://www.youtube.com/@SantriManOfficial-cf6tf", "icon": "play" },
+    { "label": "Facebook", "handle": "santriman.id", "url": "https://www.facebook.com/santriman.id", "icon": "users" },
+    { "label": "GitHub", "handle": "@askiya", "url": "https://github.com/askiya", "icon": "git-branch" },
     { "label": "Email", "handle": "hello@santriman.com", "url": "mailto:hello@santriman.com", "icon": "mail" }
   ],
   "projects_auto": {

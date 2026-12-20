@@ -1,9 +1,10 @@
-import { accentText, PAL, ROW, GUTTER } from "../render/theme.mjs";
+import { PAL, ROW, GUTTER } from "../render/theme.mjs";
 import { esc, wrapText } from "../render/svg.mjs";
 
 export const tiles = ({ profile }) => {
   const w = ROW - GUTTER * 2;
   const h = 112;
+  const P = 28;
 
   return [
     {
@@ -13,14 +14,13 @@ export const tiles = ({ profile }) => {
       href: profile.website,
       alt: `Now: ${profile.now}`,
       draw: (t) => {
-        const accent = accentText("now", t);
-        const lines = wrapText(profile.now, 76, 2);
+        const lines = wrapText(profile.now, 78, 2);
         const body = `
-          <circle cx="38" cy="36" r="5" fill="${PAL.mint}" opacity="0.7" class="anim-pulse"/>
-          <circle cx="38" cy="36" r="4.5" fill="${t.name === "dark" ? PAL.mint : PAL.teal}"/>
-          <text x="54" y="40" font-size="11" fill="${accent}" class="mono">NOW · CURRENT FOCUS</text>
-          <text x="32" y="69" font-size="16" fill="${t.text}" class="sans-b">${esc(lines[0] || "")}</text>
-          ${lines[1] ? `<text x="32" y="91" font-size="16" fill="${t.muted}" class="sans">${esc(lines[1])}</text>` : ""}
+          <circle cx="${P + 5}" cy="32" r="4.5" fill="${PAL.mint}" class="anim-pulse"/>
+          <circle cx="${P + 5}" cy="32" r="4" fill="${t.accent}"/>
+          <text x="${P + 18}" y="36" font-size="12" fill="${t.accent}" class="mono">Now · Current focus</text>
+          <text x="${P}" y="66" font-size="15.5" fill="${t.text}" class="sans-b anim-rise">${esc(lines[0] || "")}</text>
+          ${lines[1] ? `<text x="${P}" y="88" font-size="15.5" fill="${t.muted}" class="sans anim-rise" style="animation-delay:0.08s">${esc(lines[1])}</text>` : ""}
         `;
         return { w, h, bg: t.surface, stroke: t.stroke, body, title: `Now — ${profile.now}` };
       },

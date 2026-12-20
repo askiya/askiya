@@ -38,14 +38,14 @@ const main = async () => {
 
     if (tile.loud) {
       const drawn = tile.draw(THEMES.dark);
-      const svg = renderCardSvg({ id: tile.key, ...drawn });
+      const svg = await renderCardSvg({ id: tile.key, ...drawn });
       const file = `${tile.key}.svg`;
       await fs.writeFile(path.join(outDir, file), svg, "utf8");
       written.add(file);
     } else {
       for (const mode of ["light", "dark"]) {
         const drawn = tile.draw(THEMES[mode]);
-        const svg = renderCardSvg({ id: `${tile.key}-${mode}`, ...drawn });
+        const svg = await renderCardSvg({ id: `${tile.key}-${mode}`, ...drawn });
         const file = `${tile.key}-${mode}.svg`;
         await fs.writeFile(path.join(outDir, file), svg, "utf8");
         written.add(file);
@@ -53,7 +53,6 @@ const main = async () => {
     }
   }
 
-  // Delete stale generated SVGs only during full rebuild
   if (!onlyPrefix) {
     const existing = await fs.readdir(outDir);
     for (const file of existing) {
@@ -62,7 +61,7 @@ const main = async () => {
       }
     }
     await buildReadme({ rootDir, profile, tiles });
-    console.log(`Generated ${written.size} animated SVG cards and updated README.md (${projectCount} cataloged projects).`);
+    console.log(`Generated ${written.size} animated SVG cards (with embedded WOFF2 fonts + Lucide + SkillIcons) and updated README.md.`);
   } else {
     console.log(`Regenerated ${written.size} card(s) matching prefix "${onlyPrefix}".`);
   }

@@ -1,21 +1,22 @@
-import { accentText, CYCLE, PAL, R, ROW, GUTTER } from "../render/theme.mjs";
-import { esc, pill, sq, truncate, wrapText } from "../render/svg.mjs";
+import { PAL, R, ROW, GUTTER } from "../render/theme.mjs";
+import { esc, sq, truncate, wrapText } from "../render/svg.mjs";
+import { lucideIcon } from "../render/icons.mjs";
 
-const headerCard = ({ key, slot, group, kicker, heading, meta, alt }) => {
+const headerCard = ({ key, slot, icon, kicker, heading, meta, alt }) => {
   const w = ROW - GUTTER * 2;
   const h = 84;
+  const P = 28;
   return {
     key,
     slot,
     loud: false,
     alt,
     draw: (t) => {
-      const accent = accentText(group, t);
       const body = `
-        <text x="28" y="34" font-size="10.5" fill="${accent}" class="mono">${esc(kicker)}</text>
-        <text x="28" y="62" font-size="24" fill="${t.text}" class="display">${esc(heading)}</text>
-        ${pill(w - 178, 28, 150, 28, `fill="${t.tile}" stroke="${t.stroke}" stroke-width="1"`)}
-        <text x="${w - 103}" y="46" text-anchor="middle" font-size="10.5" fill="${t.muted}" class="mono">${esc(meta)}</text>
+        ${lucideIcon(icon, P, 22, 15, t.muted, 1.75)}
+        <text x="${P + 22}" y="34" font-size="12" fill="${t.muted}" class="mono">${esc(kicker)}</text>
+        <text x="${P}" y="62" font-size="24" fill="${t.text}" class="display anim-rise">${esc(heading)}</text>
+        <text x="${w - P}" y="58" text-anchor="end" font-size="12" fill="${t.faint}" class="mono">${esc(meta)}</text>
       `;
       return { w, h, bg: t.surface, stroke: t.stroke, body, title: heading };
     },
@@ -24,12 +25,18 @@ const headerCard = ({ key, slot, group, kicker, heading, meta, alt }) => {
 
 export const tiles = ({ profile, projectCount }) => {
   const cardW = ROW / 3 - GUTTER * 2;
-  const cardH = 198;
+  const cardH = 204;
+  const P = 22;
 
   const list = (profile.featured_projects || []).slice(0, 9).map((proj, idx) => {
-    const color = CYCLE[idx % CYCLE.length];
     const descLines = wrapText(proj.description, 32, 2);
     const chips = (proj.stack || []).slice(0, 3);
+    const isLive = /live|public/i.test(proj.status);
+    const cleanStatus = proj.status
+      .replace("PUBLIC · ", "Public · ")
+      .replace("PUBLIC", "Public")
+      .replace("LIVE APP", "Live")
+      .replace("STUDIO BUILD", "Studio");
 
     return {
       key: `project-${proj.key}`,
@@ -38,31 +45,31 @@ export const tiles = ({ profile, projectCount }) => {
       href: proj.url || profile.showcase3dUrl,
       alt: `${proj.name}: ${proj.description}`,
       draw: (t) => {
-        const chipBg = t.name === "dark" ? "#223041" : "#E8EFF4";
-        const chipFg = t.name === "dark" ? "#D5E4EF" : "#1E2F3D";
-        const pillFg = color === PAL.amber || color === PAL.mint || color === PAL.cyan ? PAL.ink : "#FFFFFF";
-        let cx = 20;
+        let cx = P;
         const chipMarkup = chips
           .map((label) => {
-            const cw = Math.max(46, Math.round(label.length * 6.4 + 18));
-            if (cx + cw > cardW - 20) return "";
-            const svg = `${sq(cx, 154, cw, 22, R.chip, `fill="${chipBg}"`)}<text x="${cx + cw / 2}" y="169" text-anchor="middle" font-size="9.5" fill="${chipFg}" class="mono">${esc(label)}</text>`;
+            const cw = Math.max(46, Math.round(label.length * 6.3 + 18));
+            if (cx + cw > cardW - P) return "";
+            const svg = `${sq(cx, 158, cw, 22, R.chip, `fill="${t.tile}" stroke="${t.stroke}" stroke-width="1"`)}<text x="${cx + cw / 2}" y="172.5" text-anchor="middle" font-size="10" fill="${t.muted}" class="mono">${esc(label)}</text>`;
             cx += cw + 6;
             return svg;
           })
           .join("");
 
+        const delay = (0.06 + (idx % 3) * 0.06).toFixed(2);
         const body = `
-          <!-- Accent top bar -->
-          ${sq(20, 18, 36, 6, 3, `fill="${color}"`)}
-          ${pill(cardW - 116, 12, 96, 22, `fill="${color}"`)}
-          <text x="${cardW - 68}" y="27" text-anchor="middle" font-size="8.8" fill="${pillFg}" class="mono">${esc(truncate(proj.status, 14))}</text>
+          <g class="anim-rise" style="animation-delay:${delay}s">
+            <!-- Quiet status dot + sentence-case category + uniform Lucide arrow -->
+            <circle cx="${P + 4}" cy="26" r="3.5" fill="${isLive ? t.accent : t.faint}"/>
+            <text x="${P + 14}" y="30" font-size="11" fill="${isLive ? t.accent : t.muted}" class="mono">${esc(cleanStatus)}</text>
+            ${lucideIcon("arrow-up-right", cardW - P - 16, 18, 16, t.faint, 1.7)}
 
-          <text x="20" y="56" font-size="9.8" fill="${t.faint}" class="mono">${esc(proj.category.toUpperCase())}</text>
-          <text x="20" y="84" font-size="18.5" fill="${t.text}" class="display">${esc(truncate(proj.name, 21))}</text>
-          <text x="20" y="109" font-size="12" fill="${t.muted}" class="sans">${esc(descLines[0] || "")}</text>
-          <text x="20" y="126" font-size="12" fill="${t.muted}" class="sans">${esc(descLines[1] || "")}</text>
-          ${chipMarkup}
+            <text x="${P}" y="58" font-size="11.5" fill="${t.faint}" class="sans">${esc(proj.category)}</text>
+            <text x="${P}" y="86" font-size="19" fill="${t.text}" class="display">${esc(truncate(proj.name, 20))}</text>
+            <text x="${P}" y="112" font-size="12.5" fill="${t.muted}" class="sans">${esc(descLines[0] || "")}</text>
+            <text x="${P}" y="130" font-size="12.5" fill="${t.muted}" class="sans">${esc(descLines[1] || "")}</text>
+            ${chipMarkup}
+          </g>
         `;
         return { w: cardW, h: cardH, bg: t.surface, stroke: t.stroke, body, title: proj.name };
       },
@@ -73,11 +80,11 @@ export const tiles = ({ profile, projectCount }) => {
     headerCard({
       key: "h-projects",
       slot: "h-projects",
-      group: "projects",
-      kicker: "ECOSYSTEM CATALOG · CURATED",
-      heading: "Featured Products & Builds",
-      meta: `${projectCount}+ TOTAL PROJECTS`,
-      alt: "Featured Projects",
+      icon: "layers",
+      kicker: "Curated ecosystem",
+      heading: "Featured products & builds",
+      meta: `${projectCount} cataloged projects`,
+      alt: "Featured products and builds",
     }),
     ...list,
   ];

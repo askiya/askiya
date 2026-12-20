@@ -1,41 +1,36 @@
-import { LOUD, PAL, ROW, GUTTER } from "../render/theme.mjs";
-import { esc, pill } from "../render/svg.mjs";
-import { iconSvg } from "../render/icons.mjs";
+import { PAL, ROW, GUTTER } from "../render/theme.mjs";
+import { esc, santrimanSculpture, sq } from "../render/svg.mjs";
+import { lucideIcon } from "../render/icons.mjs";
 
 export const tiles = ({ profile, projectCount }) => {
   const w = ROW - GUTTER * 2;
-  const h = 158;
-  const c = LOUD.showcase3d;
+  const h = 164;
+  const P = 32;
 
   const decor = `
-    <defs>
-      <radialGradient id="s3d-glow" cx="82%" cy="50%" r="42%">
-        <stop offset="0%" stop-color="${PAL.cyan}" stop-opacity="0.34"/>
-        <stop offset="100%" stop-color="${c.bg}" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect x="0" y="0" width="${w + GUTTER * 2}" height="${h + GUTTER * 2}" fill="url(#s3d-glow)"/>
-    <!-- Isometric wireframe cubes floating right side -->
-    <g transform="translate(${w - 175}, 82)" class="anim-float">
-      <polygon points="0,-46 42,-24 0,-2 -42,-24" fill="${PAL.cyan}" fill-opacity="0.24" stroke="${PAL.cyan}" stroke-width="1.4"/>
-      <polygon points="0,-2 42,-24 42,24 0,46" fill="${PAL.cobalt}" fill-opacity="0.35" stroke="${PAL.sky}" stroke-width="1.2"/>
-      <polygon points="0,-2 -42,-24 -42,24 0,46" fill="${PAL.teal}" fill-opacity="0.3" stroke="${PAL.mint}" stroke-width="1.2"/>
-    </g>
-    <g transform="translate(${w - 92}, 52) scale(0.45)" class="anim-float-alt">
-      <polygon points="0,-46 42,-24 0,-2 -42,-24" fill="${PAL.mint}" fill-opacity="0.32" stroke="${PAL.mint}" stroke-width="2"/>
-      <polygon points="0,-2 42,-24 42,24 0,46" fill="${PAL.sky}" fill-opacity="0.32" stroke="${PAL.cyan}" stroke-width="1.8"/>
-      <polygon points="0,-2 -42,-24 -42,24 0,46" fill="${PAL.cobalt}" fill-opacity="0.38" stroke="${PAL.cyan}" stroke-width="1.8"/>
+    <g transform="translate(${w - 132}, ${h / 2})">
+      <circle r="68" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
+      <circle r="52" fill="none" stroke="${PAL.teal}" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 7" class="anim-orbit"/>
     </g>
   `;
 
   const body = `
-    <text x="32" y="38" font-size="10.5" fill="${PAL.cyan}" class="mono">INTERACTIVE 3D WEB · LAYER 2</text>
-    <text x="32" y="76" font-size="29" fill="${c.fg}" class="display">Explore ${projectCount}+ Builds in 3D &amp; Motion</text>
-    <text x="32" y="102" font-size="13.5" fill="${c.sub}" class="sans">Full Framer Motion transitions · Three.js 3D sculpture &quot;S&quot; logo · live GitHub stats sync</text>
+    ${lucideIcon("box", P, 26, 15, PAL.teal, 1.8)}
+    <text x="${P + 22}" y="38" font-size="12" fill="${PAL.teal}" class="mono">Interactive 3D web vault</text>
+    <text x="${P}" y="76" font-size="28" fill="#F5F6F8" class="display anim-rise">Explore ${projectCount} builds in Three.js &amp; Framer Motion</text>
+    <text x="${P}" y="102" font-size="13.5" fill="#9CA3AF" class="sans anim-rise" style="animation-delay:0.08s">Filter by category, inspect project architecture, and interact with the 3D Santriman mark</text>
 
-    ${pill(32, 114, 246, 30, `fill="${PAL.cyan}"`)}
-    ${iconSvg("cube", 48, 120, 17, PAL.ink)}
-    <text x="74" y="133" font-size="11" fill="${PAL.ink}" class="mono">LAUNCH 3D SHOWCASE ↗</text>
+    <!-- Quiet crisp off-white primary button (unslop dark-theme rule) -->
+    <g class="anim-rise" style="animation-delay:0.16s">
+      ${sq(P, 114, 214, 34, 9, `fill="#F5F6F8"`)}
+      ${lucideIcon("compass", P + 14, 123, 15, "#0B0D10", 1.8)}
+      <text x="${P + 36}" y="135.5" font-size="12.5" fill="#0B0D10" class="sans-b">Open 3D showcase</text>
+      ${lucideIcon("arrow-up-right", P + 184, 123, 15, "#0B0D10", 1.8)}
+    </g>
+
+    <g class="anim-pop" style="animation-delay:0.15s">
+      ${santrimanSculpture({ cx: w - 132, cy: h / 2, scale: 0.72, id: "s3d-mini" })}
+    </g>
   `;
 
   return [
@@ -44,8 +39,8 @@ export const tiles = ({ profile, projectCount }) => {
       slot: "showcase-3d",
       loud: true,
       href: profile.showcase3dUrl,
-      alt: `Launch Interactive 3D & Framer Motion Portfolio showcasing ${projectCount}+ Santriman Studios projects`,
-      draw: () => ({ w, h, bg: c.bg, stroke: "#1E3A4D", decor, body, title: "Interactive 3D Portfolio Showcase" }),
+      alt: `Explore ${projectCount} Santriman Studios projects in interactive Three.js and Framer Motion`,
+      draw: () => ({ w, h, bg: "#0D1015", stroke: "#232833", decor, body, title: "Interactive 3D Portfolio Vault" }),
     },
   ];
 };

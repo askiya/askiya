@@ -1,5 +1,6 @@
-import { accentText, LANG_COLORS, PAL, ROW, GUTTER } from "../render/theme.mjs";
-import { esc, pill, truncate } from "../render/svg.mjs";
+import { LANG_COLORS, PAL, ROW, GUTTER } from "../render/theme.mjs";
+import { esc, truncate } from "../render/svg.mjs";
+import { lucideIcon } from "../render/icons.mjs";
 
 export const tiles = ({ profile, stats }) => {
   const excluded = new Set(profile.projects_auto?.exclude || []);
@@ -9,30 +10,30 @@ export const tiles = ({ profile, stats }) => {
     .slice(0, limit);
 
   const wHeader = ROW - GUTTER * 2;
+  const P = 28;
   const header = {
     key: "h-shipped",
     slot: "h-shipped",
     loud: false,
-    alt: "Recently Shipped Public Repositories",
+    alt: "Recently shipped public repositories",
     draw: (t) => {
-      const accent = accentText("shipped", t);
       const body = `
-        <text x="28" y="34" font-size="10.5" fill="${accent}" class="mono">AUTO-SYNCED FROM GITHUB API</text>
-        <text x="28" y="62" font-size="24" fill="${t.text}" class="display">Recently Shipped Public Repos</text>
-        ${pill(wHeader - 186, 28, 158, 28, `fill="${t.tile}" stroke="${t.stroke}" stroke-width="1"`)}
-        <text x="${wHeader - 107}" y="46" text-anchor="middle" font-size="10.5" fill="${t.muted}" class="mono">${stats.ownRepoCount} OWN · ${stats.forkRepoCount} FORKS</text>
+        ${lucideIcon("folder-git-2", P, 22, 15, t.muted, 1.75)}
+        <text x="${P + 22}" y="34" font-size="12" fill="${t.muted}" class="mono">Synced from GitHub API</text>
+        <text x="${P}" y="62" font-size="24" fill="${t.text}" class="display anim-rise">Recently shipped public repos</text>
+        <text x="${wHeader - P}" y="58" text-anchor="end" font-size="12" fill="${t.faint}" class="mono">${stats.ownRepoCount} own · ${stats.forkRepoCount} forks</text>
       `;
-      return { w: wHeader, h: 84, bg: t.surface, stroke: t.stroke, body, title: "Recently Shipped Public Repos" };
+      return { w: wHeader, h: 84, bg: t.surface, stroke: t.stroke, body, title: "Recently shipped public repos" };
     },
   };
 
   const w = ROW / 2 - GUTTER * 2;
-  const h = 114;
-  const cards = recentRepos.map((repo) => {
+  const h = 116;
+  const cards = recentRepos.map((repo, idx) => {
     const lang = repo.language || "Code";
-    const dotColor = LANG_COLORS[lang] || PAL.cyan;
+    const dotColor = LANG_COLORS[lang] || PAL.teal;
     const pushed = (repo.pushedAt || "").slice(0, 10) || "2026";
-    const desc = repo.description || "Open repository in the Santriman Studios ecosystem.";
+    const desc = repo.description || "Open repository in the Santriman Studios ecosystem";
 
     return {
       key: `shipped-${repo.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
@@ -41,13 +42,18 @@ export const tiles = ({ profile, stats }) => {
       href: repo.url,
       alt: `${repo.name} (${lang}) — ${desc}`,
       draw: (t) => {
+        const delay = (0.08 + idx * 0.06).toFixed(2);
         const body = `
-          <circle cx="28" cy="30" r="5" fill="${dotColor}"/>
-          <text x="41" y="34" font-size="10.5" fill="${t.muted}" class="mono">${esc(lang.toUpperCase())}</text>
-          <text x="${w - 22}" y="34" text-anchor="end" font-size="10.5" fill="${t.faint}" class="mono">${esc(pushed)}</text>
-          <text x="22" y="64" font-size="18" fill="${t.text}" class="display">${esc(truncate(repo.name, 26))}</text>
-          <text x="22" y="88" font-size="11.5" fill="${t.muted}" class="sans">${esc(truncate(desc, 48))}</text>
-          ${repo.stars > 0 ? `${pill(w - 68, 72, 46, 22, `fill="${t.tile}" stroke="${t.stroke}" stroke-width="1"`)}<text x="${w - 45}" y="87" text-anchor="middle" font-size="10" fill="${t.text}" class="mono">★ ${repo.stars}</text>` : ""}
+          <g class="anim-rise" style="animation-delay:${delay}s">
+            <circle cx="28" cy="28" r="4" fill="${dotColor}"/>
+            <text x="40" y="32" font-size="11.5" fill="${t.muted}" class="mono">${esc(lang)}</text>
+            <text x="${w - 44}" y="32" text-anchor="end" font-size="11" fill="${t.faint}" class="mono">${esc(pushed)}</text>
+            ${lucideIcon("arrow-up-right", w - 36, 20, 15, t.faint, 1.7)}
+
+            <text x="24" y="64" font-size="18.5" fill="${t.text}" class="display">${esc(truncate(repo.name, 26))}</text>
+            <text x="24" y="88" font-size="12" fill="${t.muted}" class="sans">${esc(truncate(desc, 48))}</text>
+            ${repo.stars > 0 ? `${lucideIcon("star", w - 62, 76, 13, t.accent, 1.75)}<text x="${w - 44}" y="87" font-size="11.5" fill="${t.text}" class="mono">${repo.stars}</text>` : ""}
+          </g>
         `;
         return { w, h, bg: t.surface, stroke: t.stroke, body, title: repo.name };
       },

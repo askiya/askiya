@@ -11,5 +11,9 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.94.0",
+    "subset-font": "^2.10.0"
   }
 }
