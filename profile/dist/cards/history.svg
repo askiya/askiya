@@ -163,7 +163,7 @@
       </g>
     
       <g>
-        <text x="354.3" y="97.0" text-anchor="middle" font-size="11.5" fill="#0B0D10" class="mono anim-fade" style="animation-delay:0.56s">2,226</text>
+        <text x="354.3" y="97.0" text-anchor="middle" font-size="11.5" fill="#0B0D10" class="mono anim-fade" style="animation-delay:0.56s">2,228</text>
         <path d="M335.55,106L372.96,106C375.66,106 378.96,109.3 378.96,112L378.96,196C378.96,198.7 375.66,202 372.96,202L335.55,202C332.85,202 329.55,198.7 329.55,196L329.55,112C329.55,109.3 332.85,106 335.55,106Z" fill="#0B0D10" fill-opacity="0.95" class="anim-grow-y" style="animation-delay:0.41s"/>
         <text x="354.3" y="223" text-anchor="middle" font-size="11.5" fill="#FFFFFF" class="mono">2026</text>
       </g>
