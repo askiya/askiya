@@ -53,6 +53,8 @@ export const tiles = ({ profile, stats }) => {
     const x = startX + col * (cell + gap);
     const y = startY + row * (cell + gap);
     const delay = ((col * 0.024) + (row * 0.016)).toFixed(3);
+    const waveDelay = (1.2 + col * 0.11 + row * 0.06).toFixed(2);
+    const isHot = d.count >= 10;
     cells.push(
       sq(
         x,
@@ -60,7 +62,9 @@ export const tiles = ({ profile, stats }) => {
         cell,
         cell,
         R.cell,
-        `fill="${color}" fill-opacity="${op}" class="anim-cell" style="animation-delay:${delay}s"`
+        isHot
+          ? `fill="${color}" fill-opacity="${op}" class="anim-cell-peak" style="--d:${delay}s;--w:${waveDelay}s;--base-op:${op}"`
+          : `fill="${color}" fill-opacity="${op}" class="anim-cell" style="animation-delay:${delay}s"`
       )
     );
   }
@@ -88,7 +92,7 @@ export const tiles = ({ profile, stats }) => {
         <circle r="${ringR}" fill="none" stroke="#0B0D10" stroke-opacity="0.14" stroke-width="7"/>
         <circle r="${ringR}" fill="none" stroke="${PAL.cobalt}" stroke-width="7" stroke-linecap="round"
           stroke-dasharray="${circ}" stroke-dashoffset="${endOffset}" transform="rotate(-90)"
-          class="anim-draw" style="--len:${circ};--end:${endOffset};animation-delay:0.35s"/>
+          class="anim-ring-loop" style="--len:${circ};--end:${endOffset}"/>
         <text x="0" y="5" text-anchor="middle" font-size="15" fill="${c.fg}" class="display">${pctActive}%</text>
       </g>
       <text x="${P + 114}" y="226" font-size="15" fill="${c.fg}" class="title">${fmtInt(activeDays)} active days</text>

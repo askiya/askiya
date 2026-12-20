@@ -29,8 +29,9 @@ export const tiles = ({ profile }) => {
               .map((id, i) => {
                 const ix = startX + i * (iconSize + iconGap);
                 const delay = (0.06 + idxGlobal * 0.028).toFixed(3);
+                const floatDelay = (0.8 + i * 0.22 + gIdx * 0.35).toFixed(2);
                 idxGlobal += 1;
-                return `<g class="anim-pop" style="animation-delay:${delay}s">${skillIcon(id, t.name, ix, ry - 22, iconSize, `${gIdx}_${i}`)}</g>`;
+                return `<g class="anim-icon-loop" style="--d:${delay}s;--f:${floatDelay}s">${skillIcon(id, t.name, ix, ry - 22, iconSize, `${gIdx}_${i}`)}</g>`;
               })
               .join("");
 

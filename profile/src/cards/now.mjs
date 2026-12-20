@@ -19,6 +19,7 @@ export const tiles = ({ profile }) => {
           <circle cx="${P + 5}" cy="32" r="4.5" fill="${PAL.mint}" class="anim-pulse"/>
           <circle cx="${P + 5}" cy="32" r="4" fill="${t.accent}"/>
           <text x="${P + 18}" y="36" font-size="12" fill="${t.accent}" class="mono">Now · Current focus</text>
+          <rect x="${P + 162}" y="25" width="6" height="12" fill="${t.accent}" class="anim-caret"/>
           <text x="${P}" y="66" font-size="15.5" fill="${t.text}" class="sans-b anim-rise">${esc(lines[0] || "")}</text>
           ${lines[1] ? `<text x="${P}" y="88" font-size="15.5" fill="${t.muted}" class="sans anim-rise" style="animation-delay:0.08s">${esc(lines[1])}</text>` : ""}
         `;

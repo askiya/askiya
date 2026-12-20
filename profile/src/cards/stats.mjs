@@ -38,8 +38,9 @@ export const tiles = ({ profile, stats, projectCount }) => {
       const isPeak = val === maxMonth && val > 0;
       const monthIdx = Math.max(0, Math.min(11, Number(ym.slice(5, 7)) - 1));
       const delay = (0.35 + i * 0.04).toFixed(2);
+      const waveDelay = (1.4 + i * 0.14).toFixed(2);
       return `
-        ${sq(bx, by, barW, bh, 5, `fill="${isPeak ? PAL.mint : "#FFFFFF"}" fill-opacity="${isPeak ? "1" : "0.28"}" class="anim-grow-y" style="animation-delay:${delay}s"`)}
+        ${sq(bx, by, barW, bh, 5, `fill="${isPeak ? PAL.mint : "#FFFFFF"}" fill-opacity="${isPeak ? "1" : "0.28"}" class="anim-bar-loop" style="--d:${delay}s;--w:${waveDelay}s"`)}
         <text x="${(bx + barW / 2).toFixed(1)}" y="${chartY + chartH + 17}" text-anchor="middle" font-size="10" fill="${isPeak ? PAL.mint : c.sub}" class="mono">${monthLetters[monthIdx]}</text>
       `;
     })

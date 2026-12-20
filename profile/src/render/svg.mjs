@@ -1,5 +1,20 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { GUTTER, GUTTER_Y, R, FONT_STACK } from "./theme.mjs";
 import { buildFontCss } from "./fonts.mjs";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const logoPath = path.resolve(__dirname, "../../assets/media/santriman-logo-240.png");
+let cachedLogoDataUri = null;
+
+export const getOfficialLogoDataUri = () => {
+  if (!cachedLogoDataUri) {
+    const buf = fs.readFileSync(logoPath);
+    cachedLogoDataUri = `data:image/png;base64,${buf.toString("base64")}`;
+  }
+  return cachedLogoDataUri;
+};
 
 export const esc = (value = "") =>
   String(value)
@@ -74,7 +89,7 @@ export const sq = (x, y, w, h, r, attrs = "") =>
 export const pill = (x, y, w, h, attrs = "") => sq(x, y, w, h, h / 2, attrs);
 
 /**
- * One unified easing curve across every card — crisp, deliberate, zero bouncy slop.
+ * Unified pure-CSS looping & entrance animations (100% GitHub-safe, zero JS, reduced-motion compliant).
  */
 export const BASE_CSS = `
   .display { font-family: ${FONT_STACK.display}; font-weight: 800; letter-spacing: -0.03em; }
@@ -96,7 +111,7 @@ export const BASE_CSS = `
     to { opacity: 1; }
   }
   @keyframes pulseLive {
-    0% { transform: scale(1); opacity: 0.75; }
+    0% { transform: scale(1); opacity: 0.78; }
     70%, 100% { transform: scale(2.4); opacity: 0; }
   }
   @keyframes growX {
@@ -115,17 +130,57 @@ export const BASE_CSS = `
     from { stroke-dashoffset: var(--len, 300); }
     to { stroke-dashoffset: var(--end, 0); }
   }
-  @keyframes sweepOnce {
-    from { transform: translateX(-160px) skewX(-18deg); }
-    to { transform: translateX(480px) skewX(-18deg); }
+  @keyframes sweepLoop {
+    0%, 12% { transform: translateX(-180px) skewX(-18deg); opacity: 0; }
+    18% { opacity: 1; }
+    42% { transform: translateX(460px) skewX(-18deg); opacity: 1; }
+    46%, 100% { transform: translateX(460px) skewX(-18deg); opacity: 0; }
   }
-  @keyframes driftSoft {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
+  @keyframes logoHover {
+    0%, 100% { transform: translateY(0px) rotate(-1.2deg) scale(1); }
+    50% { transform: translateY(-9px) rotate(1.4deg) scale(1.028); }
+  }
+  @keyframes shadowBreathe {
+    0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.48; }
+    50% { transform: scaleX(0.82) scaleY(0.82); opacity: 0.24; }
   }
   @keyframes orbitSlow {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
+  }
+  @keyframes barWave {
+    0%, 76%, 100% { transform: scaleY(1); }
+    88% { transform: scaleY(1.12); }
+  }
+  @keyframes cellGlow {
+    0%, 72%, 100% { opacity: var(--base-op, 0.85); }
+    86% { opacity: 1; }
+  }
+  @keyframes ringBreathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+  }
+  @keyframes iconFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3.5px); }
+  }
+  @keyframes dashFlow {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes glintBar {
+    0%, 25% { transform: translateX(-160px) skewX(-20deg); opacity: 0; }
+    32% { opacity: 0.45; }
+    60% { transform: translateX(920px) skewX(-20deg); opacity: 0.45; }
+    65%, 100% { transform: translateX(920px) skewX(-20deg); opacity: 0; }
+  }
+  @keyframes caretBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes arrowNudge {
+    0%, 76%, 100% { transform: translate(0px, 0px); }
+    88% { transform: translate(2.5px, -2.5px); }
   }
 
   .anim-rise { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -133,12 +188,21 @@ export const BASE_CSS = `
   .anim-fade { animation: fadeIn 0.65s ease-out both; }
   .anim-grow-x { animation: growX 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
   .anim-grow-y { animation: growY 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-bar-loop { animation: growY 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.2s) both, barWave 5.4s ease-in-out var(--w, 1.5s) infinite; transform-box: fill-box; transform-origin: center bottom; }
   .anim-cell { animation: cellPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-cell-peak { animation: cellPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.2s) both, cellGlow 4.4s ease-in-out var(--w, 1.2s) infinite; transform-box: fill-box; transform-origin: center; }
   .anim-draw { animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-ring-loop { animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both, ringBreathe 4.2s ease-in-out 1.6s infinite; }
   .anim-pulse { animation: pulseLive 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-box: fill-box; transform-origin: center; }
-  .anim-sweep { animation: sweepOnce 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both; }
-  .anim-drift { animation: driftSoft 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .anim-orbit { animation: orbitSlow 32s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-sweep-loop { animation: sweepLoop 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .anim-logo-hover { animation: logoHover 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shadow { animation: shadowBreathe 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-orbit { animation: orbitSlow 28s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-icon-loop { animation: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.1s) both, iconFloat 4.2s ease-in-out var(--f, 0.8s) infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-dash-flow { animation: dashFlow 1.6s linear infinite; }
+  .anim-glint { animation: glintBar 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .anim-caret { animation: caretBlink 0.95s step-end infinite; }
+  .anim-arrow-loop { animation: arrowNudge 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -149,7 +213,7 @@ export const BASE_CSS = `
 `;
 
 /**
- * Pure-CSS odometer roll number where static/reduced-motion ALWAYS renders the exact real target value.
+ * Pure-CSS odometer roll number where static/reduced-motion ALWAYS renders the real target value.
  */
 export const rollNumber = ({
   id,
@@ -200,57 +264,120 @@ export const rollNumber = ({
 };
 
 /**
- * Renders the sculptural 3D Santriman "S" ribbon emblem (crisp vector bevel, zero neon blur slop).
+ * Renders the REAL official Santriman Studios logo PNG embedded as local base64
+ * with looping 3D-feel hover float, reactive shadow, and diagonal specular sheen sweep.
  */
-export const santrimanSculpture = ({ cx = 0, cy = 0, scale = 1, id = "s-sculpt" }) => `
-  <g transform="translate(${cx}, ${cy}) scale(${scale})">
-    <defs>
-      <linearGradient id="${id}-top" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#6EF9C4"/>
-        <stop offset="55%" stop-color="#14D9C5"/>
-        <stop offset="100%" stop-color="#1CB0FF"/>
-      </linearGradient>
-      <linearGradient id="${id}-mid" x1="0%" y1="0%" x2="90%" y2="100%">
-        <stop offset="0%" stop-color="#5EF2B0"/>
-        <stop offset="48%" stop-color="#14D9C5"/>
-        <stop offset="100%" stop-color="#2563EB"/>
-      </linearGradient>
-      <linearGradient id="${id}-bot" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#38BDF8"/>
-        <stop offset="100%" stop-color="#1D4ED8"/>
-      </linearGradient>
-      <linearGradient id="${id}-spec" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
-        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
+export const officialLogoHover = ({ cx = 0, cy = 0, size = 180, id = "official-logo" }) => {
+  const half = size / 2;
+  const r = Math.round(size * 0.24);
+  const clipPathD = sqPath(-half, -half, size, size, r);
+  const dataUri = getOfficialLogoDataUri();
 
-    <!-- Soft geometric depth extrusion -->
-    <g transform="translate(8, 10)" opacity="0.35">
-      <path d="M-4,-62 L24,-62 C31,-62 36,-57 40,-50 L56,-22 C59,-16 55,-9 48,-9 L35,-9 C29,-9 24,-13 21,-18 L-6,-62 Z" fill="#0B4F6C"/>
-      <path d="M-56,-56 C-56,-63 -50,-66 -42,-66 L-18,-66 C-12,-66 -6,-62 -3,-56 L42,28 C46,36 41,45 32,45 L7,45 C0,45 -5,40 -9,34 L-53,-46 C-55,-50 -56,-53 -56,-56 Z" fill="#0A2B5E"/>
-      <path d="M-50,35 C-50,30 -46,27 -40,27 L-25,27 C-20,27 -16,30 -13,34 L-2,53 C1,58 -2,64 -8,64 L-26,64 C-32,64 -36,60 -39,55 Z" fill="#0A2B5E"/>
-    </g>
+  return `
+    <g transform="translate(${cx}, ${cy})">
+      <defs>
+        <clipPath id="${id}-clip">
+          <path d="${clipPathD}"/>
+        </clipPath>
+        <radialGradient id="${id}-shadow-g" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#14D9C5" stop-opacity="0.45"/>
+          <stop offset="60%" stop-color="#000000" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="${id}-sheen-g" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
 
-    <!-- Main long ribbon -->
-    <g class="anim-drift">
-      <path d="M-56,-56 C-56,-63 -50,-66 -42,-66 L-18,-66 C-12,-66 -6,-62 -3,-56 L42,28 C46,36 41,45 32,45 L7,45 C0,45 -5,40 -9,34 L-53,-46 C-55,-50 -56,-53 -56,-56 Z" fill="url(#${id}-mid)" stroke="#B5FFF3" stroke-opacity="0.4" stroke-width="1.2"/>
-      <path d="M-47,-59 L-17,-59 C-13,-59 -9,-56 -7,-52 L28,15 C18,10 11,4 6,-4 Z" fill="url(#${id}-spec)"/>
-    </g>
+      <!-- Reactive soft ground shadow synced inversely to hover height -->
+      <ellipse cx="0" cy="${Math.round(half + 20)}" rx="${Math.round(half * 0.72)}" ry="${Math.round(size * 0.08)}" fill="url(#${id}-shadow-g)" class="anim-shadow"/>
 
-    <!-- Top-right ribbon -->
-    <g class="anim-drift" style="animation-delay:0.8s">
-      <path d="M-4,-62 L24,-62 C31,-62 36,-57 40,-50 L56,-22 C59,-16 55,-9 48,-9 L35,-9 C29,-9 24,-13 21,-18 L-6,-62 Z" fill="url(#${id}-top)" stroke="#D0FFF7" stroke-opacity="0.45" stroke-width="1.1"/>
-      <path d="M2,-56 L22,-56 C27,-56 31,-53 33,-48 L45,-26 C35,-30 28,-36 22,-42 Z" fill="url(#${id}-spec)"/>
+      <!-- Floating official logo tile -->
+      <g class="anim-logo-hover">
+        <g clip-path="url(#${id}-clip)">
+          <image href="${dataUri}" x="${-half}" y="${-half}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid slice"/>
+          <!-- Looping diagonal specular sheen -->
+          <rect x="${-half - 80}" y="${-half - 10}" width="${Math.round(size * 0.42)}" height="${size + 20}" fill="url(#${id}-sheen-g)" class="anim-sweep-loop"/>
+        </g>
+        <!-- Crisp hairline rim highlight -->
+        <path d="${clipPathD}" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2"/>
+      </g>
     </g>
+  `;
+};
 
-    <!-- Bottom-left wedge -->
-    <g class="anim-drift" style="animation-delay:1.5s">
-      <path d="M-50,35 C-50,30 -46,27 -40,27 L-25,27 C-20,27 -16,30 -13,34 L-2,53 C1,58 -2,64 -8,64 L-26,64 C-32,64 -36,60 -39,55 Z" fill="url(#${id}-bot)" stroke="#BAE6FD" stroke-opacity="0.45" stroke-width="1.1"/>
-      <path d="M-43,34 L-26,34 C-22,34 -19,36 -17,39 L-10,50 C-20,47 -28,42 -43,34 Z" fill="url(#${id}-spec)"/>
-    </g>
-  </g>
-`;
+/**
+ * Pure-CSS seamless looping typing text (cycles through lines with smooth reveal/erase + blinking caret).
+ * Works 100% inside GitHub README SVG <img> without JavaScript!
+ */
+export const typingTextLoop = ({
+  id = "type",
+  lines = [],
+  x = 40,
+  y = 278,
+  maxWidth = 480,
+  fontSize = 14,
+  fill = "#9CA3AF",
+  caretColor = "#14D9C5",
+  bgColor = "#0B0D10",
+  durationSec = 16,
+}) => {
+  const n = Math.max(1, lines.length);
+  const seg = 100 / n;
+  const charW = fontSize * 0.605;
+  const lineH = Math.round(fontSize * 1.48);
+  const topY = y - fontSize * 0.94;
+  const clipId = `${id}-box-clip`;
+
+  const styles = [];
+  const items = [];
+
+  lines.forEach((line, i) => {
+    const start = i * seg;
+    const typedEnd = start + seg * 0.34;
+    const holdEnd = start + seg * 0.74;
+    const eraseEnd = start + seg * 0.92;
+    const end = (i + 1) * seg;
+    const textW = Math.min(maxWidth, Math.round(line.length * charW + 4));
+    const steps = Math.max(10, Math.min(40, line.length));
+
+    const kfVis = `${id}_v_${i}`;
+    const kfCurtain = `${id}_m_${i}`;
+
+    styles.push(`
+      @keyframes ${kfVis} {
+        0%, ${Math.max(0, start - 0.1).toFixed(2)}% { opacity: 0; }
+        ${start.toFixed(2)}%, ${eraseEnd.toFixed(2)}% { opacity: 1; }
+        ${Math.min(100, end).toFixed(2)}%, 100% { opacity: 0; }
+      }
+      @keyframes ${kfCurtain} {
+        0%, ${start.toFixed(2)}% { transform: translateX(0px); }
+        ${typedEnd.toFixed(2)}%, ${holdEnd.toFixed(2)}% { transform: translateX(${textW}px); }
+        ${eraseEnd.toFixed(2)}%, 100% { transform: translateX(0px); }
+      }
+      .${kfVis} { animation: ${kfVis} ${durationSec}s linear infinite; }
+      .${kfCurtain} { animation: ${kfCurtain} ${durationSec}s steps(${steps}, end) infinite; }
+      @media (prefers-reduced-motion: reduce) {
+        .${kfVis} { opacity: ${i === 0 ? "1" : "0"} !important; }
+        .${kfCurtain} { opacity: 0 !important; }
+      }
+    `);
+
+    items.push(`
+      <g class="${kfVis}">
+        <text x="${x}" y="${y}" font-size="${fontSize}" fill="${fill}" class="mono">${esc(line)}</text>
+        <g class="${kfCurtain}">
+          <rect x="${x}" y="${topY.toFixed(1)}" width="${maxWidth + 40}" height="${lineH}" fill="${bgColor}"/>
+          <rect x="${x}" y="${(y - fontSize * 0.82).toFixed(1)}" width="2.2" height="${Math.round(fontSize * 1.05)}" fill="${caretColor}" class="anim-caret"/>
+        </g>
+      </g>
+    `);
+  });
+
+  return `<defs><clipPath id="${clipId}"><rect x="${x - 2}" y="${topY.toFixed(1)}" width="${maxWidth + 12}" height="${lineH}"/></clipPath></defs><style>${styles.join("")}</style><g clip-path="url(#${clipId})">${items.join("")}</g>`;
+};
 
 /**
  * Wraps a card in an SVG canvas with subsetted embedded WOFF2 fonts, concentric squircle frame,

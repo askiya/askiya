@@ -1,0 +1,21 @@
+{
+  "name": "askiya-remotion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic Remotion 3D-feel looping logo & promo studio for Santriman Studios (askiya)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:mp4": "remotion render src/index.ts SantrimanLogoLoop out/santriman-logo-loop.mp4",
+    "render:webp": "remotion render src/index.ts SantrimanLogoLoop out/santriman-logo-loop.webp --codec=webp"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "typescript": "^5.8.0"
+  }
+}

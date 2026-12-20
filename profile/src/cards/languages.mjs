@@ -60,8 +60,21 @@ export const tiles = ({ profile, stats }) => {
     <text x="${P + 24}" y="37" font-size="14" fill="${c.fg}" class="title">Languages across own public repositories</text>
     <text x="${w - P}" y="37" text-anchor="end" font-size="12" fill="${PAL.teal}" class="mono">Top: ${esc(top[0]?.name || "JavaScript")}</text>
 
+    <defs>
+      <clipPath id="lang-bar-clip">
+        <path d="${sq(barX, barY, barW, barH, 5).match(/d="([^"]+)"/)[1]}"/>
+      </clipPath>
+      <linearGradient id="lang-glint" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
     ${sq(barX, barY, barW, barH, 5, `fill="#FFFFFF" fill-opacity="0.08"`)}
-    ${segments.join("")}
+    <g clip-path="url(#lang-bar-clip)">
+      ${segments.join("")}
+      <rect x="${barX - 120}" y="${barY - 4}" width="110" height="${barH + 8}" fill="url(#lang-glint)" class="anim-glint"/>
+    </g>
     ${legend.join("")}
   `;
 

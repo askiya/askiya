@@ -34,8 +34,8 @@ test("all generated SVG cards pass strict security, size, and squircle rules", a
     assert.match(content, /<title>[^<]+<\/title>/, `${file} missing <title>`);
     assert.doesNotMatch(content, /<script\b/i, `${file} must not contain <script>`);
     assert.doesNotMatch(content, /<foreignObject\b/i, `${file} must not contain <foreignObject>`);
-    assert.doesNotMatch(content, /<image\b/i, `${file} must not contain <image>`);
-    assert.doesNotMatch(content, /\brx="/i, `${file} must use squircle paths, not raw rx=`);
+    assert.doesNotMatch(content, /<image\b(?![^>]*href="data:image\/(?:png|webp);base64,)/i, `${file} may only embed local base64 PNG/WebP images`);
+    assert.doesNotMatch(content, /<rect\b[^>]*\brx="/i, `${file} must use squircle paths, not <rect rx=>`);
     assert.doesNotMatch(content, /https?:\/\/(?!www\.w3\.org\/2000\/svg)/i, `${file} must not embed external URLs`);
     assert.match(content, /prefers-reduced-motion:\s*reduce/, `${file} missing reduced-motion guard`);
     const openSvg = (content.match(/<svg\b/gi) || []).length;

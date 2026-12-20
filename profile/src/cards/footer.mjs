@@ -44,7 +44,7 @@ export const tiles = ({ profile }) => {
         <g class="anim-rise" style="animation-delay:${delay}s">
           ${lucideIcon(item.icon, 26, 21, 17, item.primary ? fg : t.muted, 1.75)}
           <text x="54" y="34.5" font-size="13.5" fill="${fg}" class="sans-b">${esc(item.label)}</text>
-          ${lucideIcon("arrow-up-right", cw - 40, 22, 16, item.primary ? fg : t.faint, 1.75)}
+          <g class="${item.primary ? "anim-arrow-loop" : ""}">${lucideIcon("arrow-up-right", cw - 40, 22, 16, item.primary ? fg : t.faint, 1.75)}</g>
         </g>
       `;
       return { w: cw, h: ch, bg, stroke, body, title: item.label, radius: 18 };

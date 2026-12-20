@@ -50,7 +50,7 @@ export const tiles = ({ profile, stats }) => {
     <text x="${P}" y="76" font-size="24" fill="${c.fg}" class="display anim-rise">All-out shipping year</text>
 
     <line x1="${P}" y1="${chartBottom}" x2="${w - P}" y2="${chartBottom}" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1"/>
-    <path d="${lineD}" fill="none" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="420" class="anim-draw" style="--len:420;--end:0;animation-delay:0.45s"/>
+    <path d="${lineD}" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.8" stroke-dasharray="6 6" class="anim-dash-flow"/>
     ${bars.join("")}
   `;
 

@@ -59,10 +59,11 @@ export const tiles = ({ profile, projectCount }) => {
         const delay = (0.06 + (idx % 3) * 0.06).toFixed(2);
         const body = `
           <g class="anim-rise" style="animation-delay:${delay}s">
-            <!-- Quiet status dot + sentence-case category + uniform Lucide arrow -->
+            <!-- Quiet status dot (live pulse on public/live projects) + uniform Lucide arrow -->
+            ${isLive ? `<circle cx="${P + 4}" cy="26" r="3.5" fill="${t.accent}" class="anim-pulse"/>` : ""}
             <circle cx="${P + 4}" cy="26" r="3.5" fill="${isLive ? t.accent : t.faint}"/>
             <text x="${P + 14}" y="30" font-size="11" fill="${isLive ? t.accent : t.muted}" class="mono">${esc(cleanStatus)}</text>
-            ${lucideIcon("arrow-up-right", cardW - P - 16, 18, 16, t.faint, 1.7)}
+            <g class="${isLive ? "anim-arrow-loop" : ""}">${lucideIcon("arrow-up-right", cardW - P - 16, 18, 16, t.faint, 1.7)}</g>
 
             <text x="${P}" y="58" font-size="11.5" fill="${t.faint}" class="sans">${esc(proj.category)}</text>
             <text x="${P}" y="86" font-size="19" fill="${t.text}" class="display">${esc(truncate(proj.name, 20))}</text>

@@ -27,7 +27,7 @@
     to { opacity: 1; }
   }
   @keyframes pulseLive {
-    0% { transform: scale(1); opacity: 0.75; }
+    0% { transform: scale(1); opacity: 0.78; }
     70%, 100% { transform: scale(2.4); opacity: 0; }
   }
   @keyframes growX {
@@ -46,17 +46,57 @@
     from { stroke-dashoffset: var(--len, 300); }
     to { stroke-dashoffset: var(--end, 0); }
   }
-  @keyframes sweepOnce {
-    from { transform: translateX(-160px) skewX(-18deg); }
-    to { transform: translateX(480px) skewX(-18deg); }
+  @keyframes sweepLoop {
+    0%, 12% { transform: translateX(-180px) skewX(-18deg); opacity: 0; }
+    18% { opacity: 1; }
+    42% { transform: translateX(460px) skewX(-18deg); opacity: 1; }
+    46%, 100% { transform: translateX(460px) skewX(-18deg); opacity: 0; }
   }
-  @keyframes driftSoft {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
+  @keyframes logoHover {
+    0%, 100% { transform: translateY(0px) rotate(-1.2deg) scale(1); }
+    50% { transform: translateY(-9px) rotate(1.4deg) scale(1.028); }
+  }
+  @keyframes shadowBreathe {
+    0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.48; }
+    50% { transform: scaleX(0.82) scaleY(0.82); opacity: 0.24; }
   }
   @keyframes orbitSlow {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
+  }
+  @keyframes barWave {
+    0%, 76%, 100% { transform: scaleY(1); }
+    88% { transform: scaleY(1.12); }
+  }
+  @keyframes cellGlow {
+    0%, 72%, 100% { opacity: var(--base-op, 0.85); }
+    86% { opacity: 1; }
+  }
+  @keyframes ringBreathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+  }
+  @keyframes iconFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3.5px); }
+  }
+  @keyframes dashFlow {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes glintBar {
+    0%, 25% { transform: translateX(-160px) skewX(-20deg); opacity: 0; }
+    32% { opacity: 0.45; }
+    60% { transform: translateX(920px) skewX(-20deg); opacity: 0.45; }
+    65%, 100% { transform: translateX(920px) skewX(-20deg); opacity: 0; }
+  }
+  @keyframes caretBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes arrowNudge {
+    0%, 76%, 100% { transform: translate(0px, 0px); }
+    88% { transform: translate(2.5px, -2.5px); }
   }
 
   .anim-rise { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -64,12 +104,21 @@
   .anim-fade { animation: fadeIn 0.65s ease-out both; }
   .anim-grow-x { animation: growX 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
   .anim-grow-y { animation: growY 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-bar-loop { animation: growY 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.2s) both, barWave 5.4s ease-in-out var(--w, 1.5s) infinite; transform-box: fill-box; transform-origin: center bottom; }
   .anim-cell { animation: cellPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-cell-peak { animation: cellPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.2s) both, cellGlow 4.4s ease-in-out var(--w, 1.2s) infinite; transform-box: fill-box; transform-origin: center; }
   .anim-draw { animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-ring-loop { animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both, ringBreathe 4.2s ease-in-out 1.6s infinite; }
   .anim-pulse { animation: pulseLive 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-box: fill-box; transform-origin: center; }
-  .anim-sweep { animation: sweepOnce 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both; }
-  .anim-drift { animation: driftSoft 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .anim-orbit { animation: orbitSlow 32s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-sweep-loop { animation: sweepLoop 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .anim-logo-hover { animation: logoHover 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shadow { animation: shadowBreathe 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-orbit { animation: orbitSlow 28s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-icon-loop { animation: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.1s) both, iconFloat 4.2s ease-in-out var(--f, 0.8s) infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-dash-flow { animation: dashFlow 1.6s linear infinite; }
+  .anim-glint { animation: glintBar 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .anim-caret { animation: caretBlink 0.95s step-end infinite; }
+  .anim-arrow-loop { animation: arrowNudge 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -89,8 +138,21 @@
     <text x="56" y="37" font-size="14" fill="#F5F6F8" class="title">Languages across own public repositories</text>
     <text x="852" y="37" text-anchor="end" font-size="12" fill="#14D9C5" class="mono">Top: JavaScript</text>
 
+    <defs>
+      <clipPath id="lang-bar-clip">
+        <path d="M37,72L847,72C849.25,72 852,74.75 852,77L852,85C852,87.25 849.25,90 847,90L37,90C34.75,90 32,87.25 32,85L32,77C32,74.75 34.75,72 37,72Z"/>
+      </clipPath>
+      <linearGradient id="lang-glint" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
     <path d="M37,72L847,72C849.25,72 852,74.75 852,77L852,85C852,87.25 849.25,90 847,90L37,90C34.75,90 32,87.25 32,85L32,77C32,74.75 34.75,72 37,72Z" fill="#FFFFFF" fill-opacity="0.08"/>
-    <path d="M37,72L513,72C515.25,72 518,74.75 518,77L518,85C518,87.25 515.25,90 513,90L37,90C34.75,90 32,87.25 32,85L32,77C32,74.75 34.75,72 37,72Z" fill="#F7DF1E" class="anim-grow-x" style="animation-delay:0.10s"/><path d="M526,72L700,72C702.25,72 705,74.75 705,77L705,85C705,87.25 702.25,90 700,90L526,90C523.75,90 521,87.25 521,85L521,77C521,74.75 523.75,72 526,72Z" fill="#3B82F6" class="anim-grow-x" style="animation-delay:0.18s"/><path d="M713,72L785,72C787.25,72 790,74.75 790,77L790,85C790,87.25 787.25,90 785,90L713,90C710.75,90 708,87.25 708,85L708,77C708,74.75 710.75,72 713,72Z" fill="#38BDF8" class="anim-grow-x" style="animation-delay:0.26s"/><path d="M798,72L837,72C839.25,72 842,74.75 842,77L842,85C842,87.25 839.25,90 837,90L798,90C795.75,90 793,87.25 793,85L793,77C793,74.75 795.75,72 798,72Z" fill="#F97316" class="anim-grow-x" style="animation-delay:0.34s"/><path d="M847.5,72L847.5,72C848.63,72 850,73.38 850,74.5L850,87.5C850,88.63 848.63,90 847.5,90L847.5,90C846.38,90 845,88.63 845,87.5L845,74.5C845,73.38 846.38,72 847.5,72Z" fill="#5EF2B0" class="anim-grow-x" style="animation-delay:0.42s"/><path d="M855.5,72L855.5,72C856.63,72 858,73.38 858,74.5L858,87.5C858,88.63 856.63,90 855.5,90L855.5,90C854.38,90 853,88.63 853,87.5L853,74.5C853,73.38 854.38,72 855.5,72Z" fill="#A78BFA" class="anim-grow-x" style="animation-delay:0.50s"/>
+    <g clip-path="url(#lang-bar-clip)">
+      <path d="M37,72L513,72C515.25,72 518,74.75 518,77L518,85C518,87.25 515.25,90 513,90L37,90C34.75,90 32,87.25 32,85L32,77C32,74.75 34.75,72 37,72Z" fill="#F7DF1E" class="anim-grow-x" style="animation-delay:0.10s"/><path d="M526,72L700,72C702.25,72 705,74.75 705,77L705,85C705,87.25 702.25,90 700,90L526,90C523.75,90 521,87.25 521,85L521,77C521,74.75 523.75,72 526,72Z" fill="#3B82F6" class="anim-grow-x" style="animation-delay:0.18s"/><path d="M713,72L785,72C787.25,72 790,74.75 790,77L790,85C790,87.25 787.25,90 785,90L713,90C710.75,90 708,87.25 708,85L708,77C708,74.75 710.75,72 713,72Z" fill="#38BDF8" class="anim-grow-x" style="animation-delay:0.26s"/><path d="M798,72L837,72C839.25,72 842,74.75 842,77L842,85C842,87.25 839.25,90 837,90L798,90C795.75,90 793,87.25 793,85L793,77C793,74.75 795.75,72 798,72Z" fill="#F97316" class="anim-grow-x" style="animation-delay:0.34s"/><path d="M847.5,72L847.5,72C848.63,72 850,73.38 850,74.5L850,87.5C850,88.63 848.63,90 847.5,90L847.5,90C846.38,90 845,88.63 845,87.5L845,74.5C845,73.38 846.38,72 847.5,72Z" fill="#5EF2B0" class="anim-grow-x" style="animation-delay:0.42s"/><path d="M855.5,72L855.5,72C856.63,72 858,73.38 858,74.5L858,87.5C858,88.63 856.63,90 855.5,90L855.5,90C854.38,90 853,88.63 853,87.5L853,74.5C853,73.38 854.38,72 855.5,72Z" fill="#A78BFA" class="anim-grow-x" style="animation-delay:0.50s"/>
+      <rect x="-88" y="68" width="110" height="26" fill="url(#lang-glint)" class="anim-glint"/>
+    </g>
     
       <g class="anim-rise" style="animation-delay:0.24s">
         <circle cx="37" cy="116" r="4.5" fill="#F7DF1E"/>

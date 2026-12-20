@@ -1,0 +1,8 @@
+{
+  "params": [
+    { "key": "title", "type": "text", "label": "Judul Brand", "default": "Santriman Studios" },
+    { "key": "subtitle", "type": "text", "label": "Tagline", "default": "Automate. Optimize. Create." },
+    { "key": "accent", "type": "color", "label": "Warna Aksen", "default": "#14D9C5" },
+    { "key": "bg", "type": "color", "label": "Background", "default": "#0B0D10" }
+  ]
+}

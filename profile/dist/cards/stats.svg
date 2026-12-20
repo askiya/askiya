@@ -27,7 +27,7 @@
     to { opacity: 1; }
   }
   @keyframes pulseLive {
-    0% { transform: scale(1); opacity: 0.75; }
+    0% { transform: scale(1); opacity: 0.78; }
     70%, 100% { transform: scale(2.4); opacity: 0; }
   }
   @keyframes growX {
@@ -46,17 +46,57 @@
     from { stroke-dashoffset: var(--len, 300); }
     to { stroke-dashoffset: var(--end, 0); }
   }
-  @keyframes sweepOnce {
-    from { transform: translateX(-160px) skewX(-18deg); }
-    to { transform: translateX(480px) skewX(-18deg); }
+  @keyframes sweepLoop {
+    0%, 12% { transform: translateX(-180px) skewX(-18deg); opacity: 0; }
+    18% { opacity: 1; }
+    42% { transform: translateX(460px) skewX(-18deg); opacity: 1; }
+    46%, 100% { transform: translateX(460px) skewX(-18deg); opacity: 0; }
   }
-  @keyframes driftSoft {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-5px); }
+  @keyframes logoHover {
+    0%, 100% { transform: translateY(0px) rotate(-1.2deg) scale(1); }
+    50% { transform: translateY(-9px) rotate(1.4deg) scale(1.028); }
+  }
+  @keyframes shadowBreathe {
+    0%, 100% { transform: scaleX(1) scaleY(1); opacity: 0.48; }
+    50% { transform: scaleX(0.82) scaleY(0.82); opacity: 0.24; }
   }
   @keyframes orbitSlow {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
+  }
+  @keyframes barWave {
+    0%, 76%, 100% { transform: scaleY(1); }
+    88% { transform: scaleY(1.12); }
+  }
+  @keyframes cellGlow {
+    0%, 72%, 100% { opacity: var(--base-op, 0.85); }
+    86% { opacity: 1; }
+  }
+  @keyframes ringBreathe {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+  }
+  @keyframes iconFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3.5px); }
+  }
+  @keyframes dashFlow {
+    from { stroke-dashoffset: 36; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes glintBar {
+    0%, 25% { transform: translateX(-160px) skewX(-20deg); opacity: 0; }
+    32% { opacity: 0.45; }
+    60% { transform: translateX(920px) skewX(-20deg); opacity: 0.45; }
+    65%, 100% { transform: translateX(920px) skewX(-20deg); opacity: 0; }
+  }
+  @keyframes caretBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  @keyframes arrowNudge {
+    0%, 76%, 100% { transform: translate(0px, 0px); }
+    88% { transform: translate(2.5px, -2.5px); }
   }
 
   .anim-rise { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -64,12 +104,21 @@
   .anim-fade { animation: fadeIn 0.65s ease-out both; }
   .anim-grow-x { animation: growX 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: left center; }
   .anim-grow-y { animation: growY 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center bottom; }
+  .anim-bar-loop { animation: growY 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.2s) both, barWave 5.4s ease-in-out var(--w, 1.5s) infinite; transform-box: fill-box; transform-origin: center bottom; }
   .anim-cell { animation: cellPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; transform-box: fill-box; transform-origin: center; }
+  .anim-cell-peak { animation: cellPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.2s) both, cellGlow 4.4s ease-in-out var(--w, 1.2s) infinite; transform-box: fill-box; transform-origin: center; }
   .anim-draw { animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .anim-ring-loop { animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both, ringBreathe 4.2s ease-in-out 1.6s infinite; }
   .anim-pulse { animation: pulseLive 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-box: fill-box; transform-origin: center; }
-  .anim-sweep { animation: sweepOnce 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both; }
-  .anim-drift { animation: driftSoft 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-  .anim-orbit { animation: orbitSlow 32s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-sweep-loop { animation: sweepLoop 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .anim-logo-hover { animation: logoHover 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-shadow { animation: shadowBreathe 4.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-orbit { animation: orbitSlow 28s linear infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-icon-loop { animation: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.1s) both, iconFloat 4.2s ease-in-out var(--f, 0.8s) infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-dash-flow { animation: dashFlow 1.6s linear infinite; }
+  .anim-glint { animation: glintBar 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .anim-caret { animation: caretBlink 0.95s step-end infinite; }
+  .anim-arrow-loop { animation: arrowNudge 4.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -96,40 +145,40 @@
 
     <!-- 12-month bar chart -->
     
-        <path d="M30,284L52,284C52.9,284 54,285.1 54,286L54,286C54,286.9 52.9,288 52,288L30,288C29.1,288 28,286.9 28,286L28,286C28,285.1 29.1,284 30,284Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.35s"/>
+        <path d="M30,284L52,284C52.9,284 54,285.1 54,286L54,286C54,286.9 52.9,288 52,288L30,288C29.1,288 28,286.9 28,286L28,286C28,285.1 29.1,284 30,284Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.35s;--w:1.40s"/>
         <text x="41.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">J</text>
       
-        <path d="M62,284L84,284C84.9,284 86,285.1 86,286L86,286C86,286.9 84.9,288 84,288L62,288C61.1,288 60,286.9 60,286L60,286C60,285.1 61.1,284 62,284Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.39s"/>
+        <path d="M62,284L84,284C84.9,284 86,285.1 86,286L86,286C86,286.9 84.9,288 84,288L62,288C61.1,288 60,286.9 60,286L60,286C60,285.1 61.1,284 62,284Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.39s;--w:1.54s"/>
         <text x="73.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">F</text>
       
-        <path d="M94,284L116,284C116.9,284 118,285.1 118,286L118,286C118,286.9 116.9,288 116,288L94,288C93.1,288 92,286.9 92,286L92,286C92,285.1 93.1,284 94,284Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.43s"/>
+        <path d="M94,284L116,284C116.9,284 118,285.1 118,286L118,286C118,286.9 116.9,288 116,288L94,288C93.1,288 92,286.9 92,286L92,286C92,285.1 93.1,284 94,284Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.43s;--w:1.68s"/>
         <text x="105.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">M</text>
       
-        <path d="M127,282L147,282C148.35,282 150,283.65 150,285L150,285C150,286.35 148.35,288 147,288L127,288C125.65,288 124,286.35 124,285L124,285C124,283.65 125.65,282 127,282Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.47s"/>
+        <path d="M127,282L147,282C148.35,282 150,283.65 150,285L150,285C150,286.35 148.35,288 147,288L127,288C125.65,288 124,286.35 124,285L124,285C124,283.65 125.65,282 127,282Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.47s;--w:1.82s"/>
         <text x="137.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">A</text>
       
-        <path d="M158,284L180,284C180.9,284 182,285.1 182,286L182,286C182,286.9 180.9,288 180,288L158,288C157.1,288 156,286.9 156,286L156,286C156,285.1 157.1,284 158,284Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.51s"/>
+        <path d="M158,284L180,284C180.9,284 182,285.1 182,286L182,286C182,286.9 180.9,288 180,288L158,288C157.1,288 156,286.9 156,286L156,286C156,285.1 157.1,284 158,284Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.51s;--w:1.96s"/>
         <text x="169.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">M</text>
       
-        <path d="M191.5,281L210.5,281C212.07,281 214,282.93 214,284.5L214,284.5C214,286.07 212.07,288 210.5,288L191.5,288C189.93,288 188,286.07 188,284.5L188,284.5C188,282.93 189.93,281 191.5,281Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.55s"/>
+        <path d="M191.5,281L210.5,281C212.07,281 214,282.93 214,284.5L214,284.5C214,286.07 212.07,288 210.5,288L191.5,288C189.93,288 188,286.07 188,284.5L188,284.5C188,282.93 189.93,281 191.5,281Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.55s;--w:2.10s"/>
         <text x="201.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">J</text>
       
-        <path d="M225,250L241,250C243.25,250 246,252.75 246,255L246,283C246,285.25 243.25,288 241,288L225,288C222.75,288 220,285.25 220,283L220,255C220,252.75 222.75,250 225,250Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.59s"/>
+        <path d="M225,250L241,250C243.25,250 246,252.75 246,255L246,283C246,285.25 243.25,288 241,288L225,288C222.75,288 220,285.25 220,283L220,255C220,252.75 222.75,250 225,250Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.59s;--w:2.24s"/>
         <text x="233.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">J</text>
       
-        <path d="M257,259L273,259C275.25,259 278,261.75 278,264L278,283C278,285.25 275.25,288 273,288L257,288C254.75,288 252,285.25 252,283L252,264C252,261.75 254.75,259 257,259Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.63s"/>
+        <path d="M257,259L273,259C275.25,259 278,261.75 278,264L278,283C278,285.25 275.25,288 273,288L257,288C254.75,288 252,285.25 252,283L252,264C252,261.75 254.75,259 257,259Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.63s;--w:2.38s"/>
         <text x="265.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">A</text>
       
-        <path d="M289,270L305,270C307.25,270 310,272.75 310,275L310,283C310,285.25 307.25,288 305,288L289,288C286.75,288 284,285.25 284,283L284,275C284,272.75 286.75,270 289,270Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.67s"/>
+        <path d="M289,270L305,270C307.25,270 310,272.75 310,275L310,283C310,285.25 307.25,288 305,288L289,288C286.75,288 284,285.25 284,283L284,275C284,272.75 286.75,270 289,270Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.67s;--w:2.52s"/>
         <text x="297.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">S</text>
       
-        <path d="M321,272L337,272C339.25,272 342,274.75 342,277L342,283C342,285.25 339.25,288 337,288L321,288C318.75,288 316,285.25 316,283L316,277C316,274.75 318.75,272 321,272Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.71s"/>
+        <path d="M321,272L337,272C339.25,272 342,274.75 342,277L342,283C342,285.25 339.25,288 337,288L321,288C318.75,288 316,285.25 316,283L316,277C316,274.75 318.75,272 321,272Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.71s;--w:2.66s"/>
         <text x="329.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">O</text>
       
-        <path d="M353,196L369,196C371.25,196 374,198.75 374,201L374,283C374,285.25 371.25,288 369,288L353,288C350.75,288 348,285.25 348,283L348,201C348,198.75 350.75,196 353,196Z" fill="#5EF2B0" fill-opacity="1" class="anim-grow-y" style="animation-delay:0.75s"/>
+        <path d="M353,196L369,196C371.25,196 374,198.75 374,201L374,283C374,285.25 371.25,288 369,288L353,288C350.75,288 348,285.25 348,283L348,201C348,198.75 350.75,196 353,196Z" fill="#5EF2B0" fill-opacity="1" class="anim-bar-loop" style="--d:0.75s;--w:2.80s"/>
         <text x="361.0" y="305" text-anchor="middle" font-size="10" fill="#5EF2B0" class="mono">N</text>
       
-        <path d="M384.5,279L401.5,279C403.52,279 406,281.48 406,283.5L406,283.5C406,285.52 403.52,288 401.5,288L384.5,288C382.48,288 380,285.52 380,283.5L380,283.5C380,281.48 382.48,279 384.5,279Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-grow-y" style="animation-delay:0.79s"/>
+        <path d="M384.5,279L401.5,279C403.52,279 406,281.48 406,283.5L406,283.5C406,285.52 403.52,288 401.5,288L384.5,288C382.48,288 380,285.52 380,283.5L380,283.5C380,281.48 382.48,279 384.5,279Z" fill="#FFFFFF" fill-opacity="0.28" class="anim-bar-loop" style="--d:0.79s;--w:2.94s"/>
         <text x="393.0" y="305" text-anchor="middle" font-size="10" fill="#BFDBFE" class="mono">D</text>
       
 
