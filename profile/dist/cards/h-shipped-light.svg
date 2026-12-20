@@ -138,7 +138,7 @@
   <circle cx="20" cy="19" r="2" /></g>
         <text x="50" y="34" font-size="12" fill="#525866" class="mono">Synced from GitHub API</text>
         <text x="28" y="62" font-size="24" fill="#111317" class="display anim-rise">Recently shipped public repos</text>
-        <text x="856" y="58" text-anchor="end" font-size="12" fill="#858D9D" class="mono">5 own · 136 forks</text>
+        <text x="856" y="58" text-anchor="end" font-size="12" fill="#858D9D" class="mono">6 own · 136 forks</text>
       
     </g>
   </g>

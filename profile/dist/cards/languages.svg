@@ -150,38 +150,38 @@
     </defs>
     <path d="M37,72L847,72C849.25,72 852,74.75 852,77L852,85C852,87.25 849.25,90 847,90L37,90C34.75,90 32,87.25 32,85L32,77C32,74.75 34.75,72 37,72Z" fill="#FFFFFF" fill-opacity="0.08"/>
     <g clip-path="url(#lang-bar-clip)">
-      <path d="M37,72L513,72C515.25,72 518,74.75 518,77L518,85C518,87.25 515.25,90 513,90L37,90C34.75,90 32,87.25 32,85L32,77C32,74.75 34.75,72 37,72Z" fill="#F7DF1E" class="anim-grow-x" style="animation-delay:0.10s"/><path d="M526,72L700,72C702.25,72 705,74.75 705,77L705,85C705,87.25 702.25,90 700,90L526,90C523.75,90 521,87.25 521,85L521,77C521,74.75 523.75,72 526,72Z" fill="#3B82F6" class="anim-grow-x" style="animation-delay:0.18s"/><path d="M713,72L785,72C787.25,72 790,74.75 790,77L790,85C790,87.25 787.25,90 785,90L713,90C710.75,90 708,87.25 708,85L708,77C708,74.75 710.75,72 713,72Z" fill="#38BDF8" class="anim-grow-x" style="animation-delay:0.26s"/><path d="M798,72L837,72C839.25,72 842,74.75 842,77L842,85C842,87.25 839.25,90 837,90L798,90C795.75,90 793,87.25 793,85L793,77C793,74.75 795.75,72 798,72Z" fill="#F97316" class="anim-grow-x" style="animation-delay:0.34s"/><path d="M847.5,72L847.5,72C848.63,72 850,73.38 850,74.5L850,87.5C850,88.63 848.63,90 847.5,90L847.5,90C846.38,90 845,88.63 845,87.5L845,74.5C845,73.38 846.38,72 847.5,72Z" fill="#5EF2B0" class="anim-grow-x" style="animation-delay:0.42s"/><path d="M855.5,72L855.5,72C856.63,72 858,73.38 858,74.5L858,87.5C858,88.63 856.63,90 855.5,90L855.5,90C854.38,90 853,88.63 853,87.5L853,74.5C853,73.38 854.38,72 855.5,72Z" fill="#A78BFA" class="anim-grow-x" style="animation-delay:0.50s"/>
+      <path d="M37,72L514,72C516.25,72 519,74.75 519,77L519,85C519,87.25 516.25,90 514,90L37,90C34.75,90 32,87.25 32,85L32,77C32,74.75 34.75,72 37,72Z" fill="#F7DF1E" class="anim-grow-x" style="animation-delay:0.10s"/><path d="M527,72L703,72C705.25,72 708,74.75 708,77L708,85C708,87.25 705.25,90 703,90L527,90C524.75,90 522,87.25 522,85L522,77C522,74.75 524.75,72 527,72Z" fill="#3B82F6" class="anim-grow-x" style="animation-delay:0.18s"/><path d="M716,72L785,72C787.25,72 790,74.75 790,77L790,85C790,87.25 787.25,90 785,90L716,90C713.75,90 711,87.25 711,85L711,77C711,74.75 713.75,72 716,72Z" fill="#38BDF8" class="anim-grow-x" style="animation-delay:0.26s"/><path d="M798,72L836,72C838.25,72 841,74.75 841,77L841,85C841,87.25 838.25,90 836,90L798,90C795.75,90 793,87.25 793,85L793,77C793,74.75 795.75,72 798,72Z" fill="#F97316" class="anim-grow-x" style="animation-delay:0.34s"/><path d="M846.5,72L846.5,72C847.63,72 849,73.38 849,74.5L849,87.5C849,88.63 847.63,90 846.5,90L846.5,90C845.38,90 844,88.63 844,87.5L844,74.5C844,73.38 845.38,72 846.5,72Z" fill="#5EF2B0" class="anim-grow-x" style="animation-delay:0.42s"/><path d="M854.5,72L854.5,72C855.63,72 857,73.38 857,74.5L857,87.5C857,88.63 855.63,90 854.5,90L854.5,90C853.38,90 852,88.63 852,87.5L852,74.5C852,73.38 853.38,72 854.5,72Z" fill="#A78BFA" class="anim-grow-x" style="animation-delay:0.50s"/>
       <rect x="-88" y="68" width="110" height="26" fill="url(#lang-glint)" class="anim-glint"/>
     </g>
     
       <g class="anim-rise" style="animation-delay:0.24s">
         <circle cx="37" cy="116" r="4.5" fill="#F7DF1E"/>
         <text x="48" y="120" font-size="13" fill="#F5F6F8" class="sans-b">JavaScript</text>
-        <text x="283.3333333333333" y="120" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">59.6%</text>
+        <text x="283.3333333333333" y="120" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">59.8%</text>
       </g>
     
       <g class="anim-rise" style="animation-delay:0.29s">
         <circle cx="310.3333333333333" cy="116" r="4.5" fill="#3B82F6"/>
         <text x="321.3333333333333" y="120" font-size="13" fill="#F5F6F8" class="sans-b">TypeScript</text>
-        <text x="556.6666666666666" y="120" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">22.7%</text>
+        <text x="556.6666666666666" y="120" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">23.1%</text>
       </g>
     
       <g class="anim-rise" style="animation-delay:0.34s">
         <circle cx="583.6666666666666" cy="116" r="4.5" fill="#38BDF8"/>
         <text x="594.6666666666666" y="120" font-size="13" fill="#F5F6F8" class="sans-b">CSS</text>
-        <text x="830" y="120" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">10.4%</text>
+        <text x="830" y="120" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">10.0%</text>
       </g>
     
       <g class="anim-rise" style="animation-delay:0.39s">
         <circle cx="37" cy="140" r="4.5" fill="#F97316"/>
         <text x="48" y="144" font-size="13" fill="#F5F6F8" class="sans-b">HTML</text>
-        <text x="283.3333333333333" y="144" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">6.4%</text>
+        <text x="283.3333333333333" y="144" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">6.2%</text>
       </g>
     
       <g class="anim-rise" style="animation-delay:0.44s">
         <circle cx="310.3333333333333" cy="140" r="4.5" fill="#5EF2B0"/>
         <text x="321.3333333333333" y="144" font-size="13" fill="#F5F6F8" class="sans-b">Python</text>
-        <text x="556.6666666666666" y="144" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">0.3%</text>
+        <text x="556.6666666666666" y="144" text-anchor="end" font-size="12" fill="#9CA3AF" class="mono">0.4%</text>
       </g>
     
       <g class="anim-rise" style="animation-delay:0.49s">
